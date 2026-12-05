@@ -1,0 +1,216 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix schema: <https://schema.org/> .
+@prefix skillpub: <https://example.org/skillpub/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Temporary identifiers for local design work. No namespace registration,
+# resolution, AGLDWG adoption or VocPub adoption is asserted.
+# This ontology is distinct from the future SkillPub publication profile.
+
+<https://orcid.org/0000-0001-5640-3202> a schema:Person ;
+schema:name "Les Kneebone" ;
+schema:email "leskneebone@outlook.com"^^xsd:anyURI ;
+.
+
+skillpub:ontology
+    a owl:Ontology ;
+    schema:name "SkillPub ontology"@en ;
+    schema:description "A minimal draft vocabulary for identifying reusable agent Skills, extending the modelling used by the reviewed VocPub Definition Skill."@en ;
+    schema:creativeWorkStatus "Draft" ;
+    schema:dateCreated "2026-12-05"^^xsd:date ;
+    schema:dateModified "2026-12-05"^^xsd:date ;
+    schema:codeRepository "https://github.com/leskneebone/SkillPub"^^xsd:anyURI ;
+    schema:creator <https://orcid.org/0000-0001-5640-3202> ;
+    schema:contributor <https://example.org/skillpub/ontology#codex> ;
+    prov:wasGeneratedBy <https://example.org/skillpub/ontology#contribution-01> ;
+    owl:versionInfo "0.1.0-draft" ;
+    prov:wasDerivedFrom <https://raw.githubusercontent.com/Kurrawong/semantic-background/573c21e7acd32eda88e9a30e259eac1c915aef21/resources/skills/vocpub-definition/metadata.ttl> ;
+    schema:citation
+        "https://agentskills.io/specification"^^xsd:anyURI,
+        "https://www.w3.org/TR/prov-o/"^^xsd:anyURI,
+        "https://www.w3.org/TR/dx-prof/"^^xsd:anyURI ;
+    skos:scopeNote "This draft defines terminology, not publication conformance requirements. Required metadata, packaging rules and checks belong in the SkillPub specification and its validator. The reviewed source is a modelling precedent, not an assertion that its publisher has approved this ontology."@en .
+
+# Structured provenance for this draft, separate from the reusable Skill class.
+# The model label and reasoning effort were confirmed by Les in conversation.
+# These are reported labels, not an independently observed serving identifier.
+
+<https://example.org/skillpub/ontology#codex>
+    a schema:SoftwareApplication, prov:SoftwareAgent ;
+    schema:name "OpenAI Codex" ;
+    schema:description "Codex assisted with drafting this ontology. The desktop client and its reported version are recorded separately from the contributing agent and language model."@en .
+
+# Overall drafting effort. Each identifiable contribution has its own activity,
+# so later changes of client, model or settings do not overwrite this record.
+<https://example.org/skillpub/ontology#drafting>
+    a prov:Activity ;
+    schema:name "SkillPub ontology drafting"@en .
+
+# Only the date is known. Do not invent timestamps or activity boundaries.
+# Use prov:atTime on a Usage when an exact xsd:dateTime is captured, and
+# prov:startedAtTime / prov:endedAtTime for known activity boundaries.
+# Dates describe the contribution and usage events, not their roles.
+<https://example.org/skillpub/ontology#contribution-01>
+    a prov:Activity ;
+    schema:name "Initial SkillPub ontology drafting contribution"@en ;
+    dcterms:isPartOf <https://example.org/skillpub/ontology#drafting> ;
+    dcterms:date "2026-12-05"^^xsd:date ;
+    prov:wasAssociatedWith <https://example.org/skillpub/ontology#codex> ;
+    prov:used <https://example.org/skillpub/ontology#chatgpt-desktop-26-1120-50957> ;
+    prov:qualifiedUsage
+        [ a prov:Usage ;
+          prov:entity <https://example.org/skillpub/ontology#model-gpt-6-1-sol> ;
+          dcterms:date "2026-12-05"^^xsd:date ;
+          prov:hadRole [ a prov:Role ; schema:name "Language model"@en ] ],
+        [ a prov:Usage ;
+          prov:entity <https://example.org/skillpub/ontology#reasoning-effort-medium> ;
+          dcterms:date "2026-12-05"^^xsd:date ;
+          prov:hadRole [ a prov:Role ; schema:name "Run configuration"@en ] ],
+        [ a prov:Usage ;
+          prov:entity <https://example.org/skillpub/ontology#desktop-environment-01> ;
+          dcterms:date "2026-12-05"^^xsd:date ;
+          prov:hadRole [ a prov:Role ; schema:name "Local desktop environment"@en ] ] .
+
+# Local desktop environment reported by Les for this contribution.
+# This is a historical snapshot, not a claim about the environment of later
+# contributions or the remote infrastructure serving the language model.
+# Hardware serial numbers are deliberately not included.
+<https://example.org/skillpub/ontology#desktop-environment-01>
+    a prov:Entity ;
+    schema:name "Local desktop environment for contribution 01"@en ;
+    dcterms:date "2026-12-05"^^xsd:date ;
+    dcterms:hasPart
+        <https://example.org/skillpub/ontology#macbook-air-01>,
+        <https://example.org/skillpub/ontology#macos-27-2-1>,
+        <https://example.org/skillpub/ontology#chatgpt-desktop-26-1120-50957> ;
+    prov:wasDerivedFrom <https://example.org/skillpub/ontology#environment-report> .
+
+<https://example.org/skillpub/ontology#macbook-air-01>
+    a schema:Product, prov:Entity ;
+    schema:name "MacBook Air" ;
+    schema:model "13-inch, M4, 2025" ;
+    schema:additionalProperty
+        [ a schema:PropertyValue ;
+          schema:propertyID "chip" ;
+          schema:name "Chip"@en ;
+          schema:value "Apple M4" ],
+        [ a schema:PropertyValue ;
+          schema:propertyID "memory" ;
+          schema:name "Installed memory"@en ;
+          schema:value 16 ;
+          schema:unitText "GB" ] ;
+    prov:wasDerivedFrom <https://example.org/skillpub/ontology#environment-report> .
+
+<https://example.org/skillpub/ontology#macos-27-2-1>
+    a schema:OperatingSystem, prov:Entity ;
+    schema:name "macOS Golden Gate" ;
+    schema:softwareVersion "27.2.1" ;
+    prov:wasDerivedFrom <https://example.org/skillpub/ontology#environment-report> .
+
+<https://example.org/skillpub/ontology#environment-report>
+    a prov:Entity ;
+    schema:name "Desktop environment information supplied by Les Kneebone"@en ;
+    dcterms:date "2026-12-05"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0001-5640-3202> ;
+    schema:description "Hardware and operating-system details transcribed from the About This Mac screenshot supplied for this contribution. The serial number was omitted."@en .
+
+# Client version supplied by Les from About ChatGPT and independently checked
+# against the installed application's Info.plist. CFBundleVersion is a build
+# identifier, distinct from the displayed software version and model identity.
+<https://example.org/skillpub/ontology#chatgpt-desktop-26-1120-50957>
+    a schema:SoftwareApplication, prov:Entity ;
+    schema:name "ChatGPT desktop" ;
+    schema:softwareVersion "26.1120.50957" ;
+    schema:operatingSystem "macOS" ;
+    schema:datePublished "2026-11-25"^^xsd:date ;
+    schema:identifier
+        [ a schema:PropertyValue ;
+          schema:propertyID "CFBundleIdentifier" ;
+          schema:value "com.openai.codex" ],
+        [ a schema:PropertyValue ;
+          schema:propertyID "CFBundleVersion" ;
+          schema:value "30866" ] ;
+    schema:description "Displayed release date supplied by Les. Software version, bundle identifier and build verified against the installed application's metadata. The About dialog says Powered by Codex & OWL. OpenAI describes OWL (OpenAI's Web Layer) as its Chromium integration architecture, developed for ChatGPT Atlas."@en ;
+    schema:citation "https://openai.com/index/building-chatgpt-atlas/"^^xsd:anyURI .
+
+<https://example.org/skillpub/ontology#model-gpt-6-1-sol>
+    a prov:Entity ;
+    schema:name "GPT-6.1 Sol" ;
+    prov:wasDerivedFrom <https://example.org/skillpub/ontology#user-confirmation> .
+
+<https://example.org/skillpub/ontology#reasoning-effort-medium>
+    a prov:Entity, schema:PropertyValue ;
+    schema:name "Reasoning effort"@en ;
+    schema:propertyID "reasoning-effort" ;
+    schema:value "Medium" ;
+    prov:wasDerivedFrom <https://example.org/skillpub/ontology#user-confirmation> .
+
+<https://example.org/skillpub/ontology#user-confirmation>
+    a prov:Entity ;
+    prov:wasAttributedTo <https://orcid.org/0000-0001-5640-3202> ;
+    schema:dateCreated "2026-12-05"^^xsd:date ;
+    schema:description "Les Kneebone confirmed GPT-6.1 Sol and Medium reasoning effort for this drafting session. The About dialog subsequently supplied client version 26.1120.50957 and release date 2026-11-25. Exact model snapshot was not supplied."@en .
+
+# The only new class in this initial draft.
+# Subclassing preserves the reviewed instance's HowTo and Plan types.
+# It does not make every HowTo or Plan a Skill, or any Skill a prof:Profile.
+
+skillpub:Skill
+    a owl:Class ;
+    rdfs:subClassOf schema:HowTo, prov:Plan ;
+    rdfs:isDefinedBy skillpub:ontology ;
+    schema:name "Skill"@en ;
+    skos:definition "A reusable set of instructions that guides an agent in carrying out a task, including any conditions, constraints and supporting resources specified by those instructions."@en ;
+    skos:scopeNote "A Skill is the reusable instructional resource. Its Markdown encoding, a profile resource descriptor offering that encoding, an execution of the Skill and the outputs of that execution are distinct resources."@en ;
+    skos:note "Related work: ESCO represents skill and competence concepts in an occupational classification. SkillPub represents reusable instructional resources that may support the exercise or development of capabilities. SkillPub resources may be used by people, organisations or software agents. No class equivalence or subclass relationship with esco:Skill is asserted."@en ;
+    rdfs:seeAlso schema:MediaObject, schema:HowToStep, prof:ResourceDescriptor, prov:Activity,
+        <http://data.europa.eu/esco/model#Skill> .
+
+# Reuse existing properties rather than introducing parallel SkillPub terms:
+#
+# Skill metadata: schema:name, schema:description, schema:version,
+# schema:creativeWorkStatus, schema:creator, schema:contributor,
+# schema:publisher, schema:license, schema:dateCreated, schema:dateModified,
+# schema:inLanguage, schema:codeRepository and schema:about.
+# Skill classification: schema:additionalType for a type identified in an
+# external classification vocabulary, when an appropriate vocabulary is chosen.
+# External document locations: schema:citation with xsd:anyURI literals.
+# Instruction encoding: schema:encoding -> schema:MediaObject.
+# Steps: schema:step -> schema:HowToStep, with schema:position and schema:text.
+# Publication-profile conformance: dcterms:conformsTo, when established.
+# Revision and development provenance: PROV-O, including prov:wasRevisionOf,
+# prov:wasDerivedFrom, prov:wasGeneratedBy and prov:qualifiedAttribution.
+#
+# No existing external class or property's domain/range is changed here.
+# No owl:imports are needed for this small, explicitly documented reuse sketch.
+
+# Illustrative pattern only; it does not reclassify or modify the reviewed Skill.
+# The SkillPub profile IRI and conformance assertion are deliberately omitted.
+#
+# <https://linked.data.gov.au/def/vocpub/skill/definition>
+#     a skillpub:Skill ;
+#     schema:encoding <resources/vocpub-definition/SKILL.md> .
+#
+# <resources/vocpub-definition/SKILL.md>
+#     a schema:MediaObject ;
+#     schema:encodingFormat "text/markdown" ;
+#     schema:about <https://linked.data.gov.au/def/vocpub/skill/definition> .
+#
+# If VocPub adopts the instructions as profile guidance, its profile may link
+# via prof:hasResource to a prof:ResourceDescriptor with role:guidance and
+# prof:hasArtifact pointing to the instruction file. That descriptor is not
+# the Skill, and the relationship does not make the Skill a prof:Profile.
+#
+# A run uses prov:Activity. Associate its executing agent through
+# prov:qualifiedAssociation / prov:agent, with prov:hadPlan identifying the
+# exact Skill revision. Inputs use prov:used; outputs use prov:wasGeneratedBy.
+# Describe software agents, human contributors and models separately.
+# Model identity can be recorded on a prov:Entity used by the run; no custom
+# model class, execution class or role scheme is required by this draft.
