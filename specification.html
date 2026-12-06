@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Initial SkillPub draft requirements for publishing reusable Skills with RDF metadata, instruction artefacts and provenance.">
+<title>SkillPub — draft specification</title>
+<style>
+/* Layout adapted from AGLDWG VocPub, commit 34823bc7d97bf4df99dad062fd7b5b7b025d9d54; CC BY 4.0. */
+body, html {
+    margin:0;
+    padding:0;
+    width:100%;
+}
+
+#toc {
+    top: 0;
+    left: 0;
+    padding: 0 10px 0 10px;
+    width: 200px;
+    border-width: 0 2px 2px 0;
+    border-color: rgb(133, 25, 2);
+    border-style: solid;
+    position: fixed ;
+    z-index: 3000;
+    display: block;
+    background-color: white;
+}
+
+body {
+    display:grid;
+    grid-template-columns: 1fr 3fr 1fr ;
+    grid-template-rows: 140px auto 200px;
+
+    color: rgb(50, 50, 50);
+    font-family: Spartan, Arial, sans-serif;
+    line-height: 1.5em;
+}
+
+#header {
+    overflow: hidden;
+    background-color: white;
+    height: 150px;
+    border-bottom: solid 10px rgb(133, 25, 2);
+}
+
+#slogan {
+    font-size: 18px;
+    font-weight: 400;
+    color: #2f2f2f;
+
+    overflow: hidden;
+}
+
+#nav a {
+    color: #333;
+    text-decoration: none;
+    font-family: sans-serif;
+    margin: 0 10px 0 10px;
+}
+
+
+#content {
+    margin-top: 30px;
+}
+
+h1 {
+    font-family: "Helvetica Neue", sans-serif;
+    padding: 0;
+    margin: 0 0 0.2em 0;
+    color: rgb(133, 25, 2);
+    font-size: 3em;
+    font-weight: normal;
+    line-height: 1.1;
+}
+
+h2 {
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 2em;
+}
+
+h3 {
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 1.75em;
+}
+
+h4 {
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 1.3em;
+}
+
+#footer {
+    /* background: url("/style/comms_footer_bg.svg") top left no-repeat ; */
+    background-color: #e4e4e4;
+    padding-top:30px;
+}
+
+a {
+    color: rgb(153, 79, 0);
+    text-decoration: none;
+}
+
+section {
+    margin-top: 2em;
+}
+dt {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+dd {
+    margin-bottom: 1em;
+}
+
+p.quote {
+    margin: 20px;
+    font-style: italic;
+    width: 50%;
+}
+
+p.req {
+    color: darkred;
+}
+
+p.req:target {
+    background-color: #fff3cd;
+}
+
+p.req:hover a.frag {
+
+    display: inline-block;
+}
+
+a.frag {
+    display: none;
+    font-weight: bold;
+    text-decoration: underline;
+    color: blue;
+}
+
+code {
+    font-size: 1.2em;
+}
+
+pre {
+    padding:10px;
+    background-color: #eeeeee;
+    font-size: 1.2em;
+}
+
+table.bordered {
+    border: solid 2px black;
+    border-collapse: collapse;
+    font-size: small;
+}
+
+table.bordered td,
+table.bordered th {
+    border: solid 1px black;
+    padding: 5px;
+}
+
+td pre {
+    margin: -5px;
+}
+
+/* SkillPub adaptations: local fonts, responsive layout and keyboard permalinks. */
+body { grid-template-columns: 240px minmax(0, 900px) 1fr; grid-template-rows: auto auto auto; font-family: Arial, sans-serif; line-height: 1.65; }
+#toc { box-sizing: border-box; width: 220px; max-height: 100vh; overflow-y: auto; padding: 16px; }
+#toc h2 { font-size: 1.1rem; margin: 0 0 12px; }
+#toc ul { padding-left: 18px; }
+#toc li { margin: 7px 0; }
+#header { grid-column: 2; padding: 30px 24px 18px; height: auto; overflow: visible; border-bottom-width: 5px; }
+#header p { margin: 0; }
+#content { grid-column: 2; padding: 0 24px 48px; min-width: 0; }
+#footer { grid-column: 1 / -1; padding: 24px; font-size: .9rem; }
+h1 { font-size: 2.7rem; }
+h2 { font-size: 1.7rem; line-height: 1.3; }
+h3 { font-size: 1.3rem; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: #7d1902; }
+a:focus-visible { outline: 3px solid #b36b00; outline-offset: 3px; }
+dd { margin-left: 0; }
+.status, .editor-note { background: #f6f1e9; border-left: 4px solid #9b4d00; padding: 12px 16px; }
+.req { padding: 12px; border-left: 3px solid #851902; margin: 20px 0 8px; scroll-margin-top: 20px; }
+p.req a.frag { display: inline-block; opacity: 0; font-size: 1.1em; }
+p.req:hover a.frag, p.req:focus-within a.frag, p.req:target a.frag { opacity: 1; }
+.check { font-size: .9rem; color: #555; margin: 8px 0; }
+.note { margin: 8px 0 24px; }
+code { font-size: .95em; overflow-wrap: anywhere; }
+pre { overflow-x: auto; font-size: .9rem; line-height: 1.5; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+th, td { text-align: left; vertical-align: top; padding: 9px; border: 1px solid #ccc; }
+th { background: #f6f1e9; }
+.skip { position: absolute; top: -100px; left: 250px; background: white; padding: 8px; z-index: 5000; }
+.skip:focus { top: 5px; }
+@media (max-width: 850px) {
+ body { display: block; }
+ #toc { position: static; width: auto; max-height: none; border-width: 0 0 2px; }
+ #header, #content { padding-left: 20px; padding-right: 20px; }
+ #header { padding-top: 20px; }
+ h1 { font-size: 2.2rem; }
+ .skip { left: 10px; }
+}
+@media print {
+ body { display: block; color: black; }
+ #toc, .skip { display: none; }
+ #header { border: 0; }
+ p.req a.frag { opacity: 1; }
+ .req { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to specification</a>
+<nav id="toc" aria-label="Table of contents">
+<h2>Table of contents</h2>
+<ul>
+<li><a href="#metadata">Metadata</a></li>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#scope">1. Scope and conformance</a></li>
+<li><a href="#requirements">2. Requirements</a><ul><li><a href="#identity">2.1 Identity and common publication metadata</a></li><li><a href="#instructions">2.2 Instruction artefacts and portable packaging</a></li><li><a href="#provenance">2.3 Attribution, sources and development provenance</a></li><li><a href="#optional">2.4 Optional description and profile integration</a></li></ul></li>
+<li><a href="#validation">3. Validation development</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</nav>
+<header id="header"><p><strong>SkillPub</strong> · Working draft · 7 December 2026</p></header>
+<main id="content">
+<h1>SkillPub specification</h1>
+<p class="status"><strong>Working draft.</strong> The initial design decisions were reviewed and confirmed by Les Kneebone on 7 December 2026. These are draft SkillPub requirements, not adopted AGLDWG policy. The profile IRI remains unsettled and no SHACL validator accompanies this draft.</p>
+<section id="metadata">
+<h2>Metadata</h2>
+<dl>
+<dt>Title</dt><dd>SkillPub publication specification — initial draft</dd>
+<dt>Created</dt><dd><time datetime="2026-12-06">6 December 2026</time></dd>
+<dt>Modified</dt><dd><time datetime="2026-12-07">7 December 2026</time></dd>
+<dt>Document version</dt><dd>0.1.0-draft; not a release or compatibility guarantee</dd>
+<dt>Author</dt><dd><a href="https://orcid.org/0000-0001-5640-3202">Les Kneebone</a>; drafted with assistance from OpenAI Codex</dd>
+<dt>Repository</dt><dd><a href="https://github.com/leskneebone/SkillPub">leskneebone/SkillPub</a></dd>
+<dt>Licence</dt><dd><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a></dd>
+<dt>Ontology</dt><dd><a href="ontology.ttl">ontology.ttl</a> — temporary term namespace <code>https://example.org/skillpub/</code></dd>
+</dl>
+</section>
+<section id="abstract">
+<h2>Abstract</h2>
+<p>SkillPub describes how to publish reusable Skills with identifiable instruction artefacts, common publication metadata, attribution and provenance. A <code>skillpub:Skill</code> is a reusable instructional resource; people, organisations and software agents may use it. A Skill is distinct from the file that encodes it and from any activity that develops or applies it.</p>
+<p>This draft starts from the reviewed <a href="https://github.com/Kurrawong/semantic-background/tree/573c21e7acd32eda88e9a30e259eac1c915aef21/resources/skills/vocpub-definition">VocPub Definition Skill</a> and common publication patterns in VocPub, OntPub and ValPub. Those sources inform this draft. SkillPub asserts no formal profile relationship to VocPub, OntPub, ValPub or another publication profile; it does not claim to be a profile of, or to conform to, those profiles. The example is a precedent, not a claim that it already meets every requirement below.</p>
+</section>
+<section id="scope">
+<h2>1. Scope and conformance</h2>
+<p>The conformance target is the RDF description of a selected Skill together with its published instruction package. This document concerns publication, not whether an agent has successfully followed a Skill, whether its results are correct, or whether an adopting organisation has authorised its use.</p>
+<p>The uppercase keywords <strong>SHALL</strong>, <strong>SHALL NOT</strong>, <strong>SHOULD</strong> and <strong>MAY</strong> have the meanings given in <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a> as clarified by <a href="https://www.rfc-editor.org/rfc/rfc8174">RFC 8174</a>. SHALL is mandatory, SHOULD is recommended with any justified departure recorded, and MAY permits an optional feature. If an optional feature is present, any SHALL applying to its form still applies.</p>
+<p>A publication satisfies this draft when it meets every applicable SHALL requirement. Checks on RDF, files, retrieval and editorial claims are identified separately. Automated checks alone cannot establish the full publication claim. A SHOULD recommendation omitted or departed from is reported separately; a MAY feature is not required to exist.</p>
+<p>The supplied metadata graph may include agent descriptions and supporting resources and may describe several Skills. Identify the target Skill or Skills explicitly; an empty target selection is not a successful validation. No closed-world ban on additional RDF properties or types is proposed.</p>
+<p>The graph namespace abbreviations below are used throughout. No inference or import regime has yet been prescribed; the explicit metadata checks should be designed to work on supplied descriptions, with subclass handling documented in the future validator.</p>
+<table><caption>Namespaces</caption><thead><tr><th scope="col">Prefix</th><th scope="col">Namespace</th></tr></thead><tbody>
+<tr><td><code>skillpub</code></td><td><code>https://example.org/skillpub/</code></td></tr>
+<tr><td><code>schema</code></td><td><code>https://schema.org/</code></td></tr>
+<tr><td><code>prov</code></td><td><code>http://www.w3.org/ns/prov#</code></td></tr>
+<tr><td><code>prof</code></td><td><code>http://www.w3.org/ns/dx/prof/</code></td></tr>
+<tr><td><code>role</code></td><td><code>http://www.w3.org/ns/dx/prof/role/</code></td></tr>
+<tr><td><code>dcterms</code></td><td><code>http://purl.org/dc/terms/</code></td></tr>
+<tr><td><code>skos</code></td><td><code>http://www.w3.org/2004/02/skos/core#</code></td></tr>
+<tr><td><code>rdf</code></td><td><code>http://www.w3.org/1999/02/22-rdf-syntax-ns#</code></td></tr>
+<tr><td><code>xsd</code></td><td><code>http://www.w3.org/2001/XMLSchema#</code></td></tr>
+<tr><td><code>sh</code></td><td><code>http://www.w3.org/ns/shacl#</code></td></tr>
+</tbody></table>
+</section>
+<section id="requirements">
+<h2>2. Requirements</h2>
+<p>Each requirement has a numbered permalink. The identifier is on its visible paragraph, so direct links work independently of hover state. Selecting a requirement highlights it while leaving the surrounding text available.</p>
+<section id="identity"><h3>2.1 Identity and common publication metadata</h3>
+<p class="req" id="2.1.01"><a class="frag" href="#2.1.01" aria-label="Link to requirement 2.1.01">§</a> <strong>2.1.01 — Identity.</strong> Each Skill <em>SHALL</em> be identified by an IRI and explicitly typed <code>skillpub:Skill</code> in its supplied RDF metadata.</p>
+<p class="check"><strong>Assessment: RDF.</strong> IRI node; explicit rdf:type.</p>
+<p class="note">This draft uses the temporary namespace in <a href="ontology.ttl">ontology.ttl</a>. An IRI does not imply registration, adoption or endorsement.</p>
+<p class="req" id="2.1.02"><a class="frag" href="#2.1.02" aria-label="Link to requirement 2.1.02">§</a> <strong>2.1.02 — Name.</strong> Each Skill <em>SHALL</em> have exactly one <code>schema:name</code> value, which is a non-empty <code>xsd:string</code> or <code>rdf:langString</code> literal.</p>
+<p class="check"><strong>Assessment: RDF.</strong> schema:name: minCount 1, maxCount 1; literal datatype and non-empty text.</p>
+<p class="note">This initial single-name proposal follows the single-title pattern in the other publication profiles. The portable package name in YAML is a separate identifier, not necessarily the display name.</p>
+<p class="req" id="2.1.03"><a class="frag" href="#2.1.03" aria-label="Link to requirement 2.1.03">§</a> <strong>2.1.03 — Description.</strong> Each Skill <em>SHALL</em> have at least one non-empty textual <code>schema:description</code> explaining its task and intended use. Descriptions <em>SHALL</em> be either a single <code>xsd:string</code> or language-tagged literals with no more than one value per language; the two forms <em>SHALL NOT</em> be mixed.</p>
+<p class="check"><strong>Assessment: RDF + review.</strong> schema:description: minCount 1; datatype, unique language and alternative cardinality checks; editorial assessment of content.</p>
+<p class="note">Multiple languages are permitted. Textual values in this specification mean xsd:string or rdf:langString unless a rule says otherwise.</p>
+<p class="req" id="2.1.04"><a class="frag" href="#2.1.04" aria-label="Link to requirement 2.1.04">§</a> <strong>2.1.04 — Created and modified dates.</strong> Each Skill <em>SHALL</em> have exactly one <code>schema:dateCreated</code> and exactly one <code>schema:dateModified</code>. Each value <em>SHALL</em> be typed <code>xsd:date</code>, <code>xsd:dateTime</code>, <code>xsd:dateTimeStamp</code>, <code>xsd:gYearMonth</code> or <code>xsd:gYear</code>.</p>
+<p class="check"><strong>Assessment: RDF.</strong> Both paths: minCount 1, maxCount 1; permitted datatype alternatives.</p>
+<p class="note">These datatypes reflect the publication profiles’ allowance for different date precisions. This rule does not require inventing precision that the evidence does not support.</p>
+<p class="req" id="2.1.05"><a class="frag" href="#2.1.05" aria-label="Link to requirement 2.1.05">§</a> <strong>2.1.05 — Creator.</strong> Each Skill <em>SHALL</em> identify at least one creator through <code>schema:creator</code>. Each value <em>SHALL</em> be an IRI describing a <code>schema:Person</code> or <code>schema:Organization</code>.</p>
+<p class="check"><strong>Assessment: RDF.</strong> schema:creator: minCount 1; IRI node; permitted agent classes.</p>
+<p class="note">A creator is responsible for authoring the resource. Software assistance can be credited separately under <a href="#2.3.01">2.3.01</a> and <a href="#2.3.04">2.3.04</a>.</p>
+<p class="req" id="2.1.06"><a class="frag" href="#2.1.06" aria-label="Link to requirement 2.1.06">§</a> <strong>2.1.06 — Publisher.</strong> Each Skill <em>SHALL</em> identify at least one publisher through <code>schema:publisher</code>. Each value <em>SHALL</em> be an IRI describing a <code>schema:Person</code> or <code>schema:Organization</code>.</p>
+<p class="check"><strong>Assessment: RDF + review.</strong> schema:publisher: minCount 1; IRI node; permitted agent classes.</p>
+<p class="note">The named publisher’s authority needs editorial verification. Hosting a package, reviewing a contribution and adopting it into a profile are different actions.</p>
+<p class="req" id="2.1.07"><a class="frag" href="#2.1.07" aria-label="Link to requirement 2.1.07">§</a> <strong>2.1.07 — Agent names.</strong> Every creator, publisher or contributor described for a Skill <em>SHALL</em> have at least one non-empty textual <code>schema:name</code> in the supplied metadata graph.</p>
+<p class="check"><strong>Assessment: RDF.</strong> Follow the relevant metadata paths to agents; validate schema:name there.</p>
+<p class="note">Metadata for linked agents may be included in the package’s graph. A future validator should not depend on live dereferencing to establish their names or classes.</p>
+<p class="req" id="2.1.08"><a class="frag" href="#2.1.08" aria-label="Link to requirement 2.1.08">§</a> <strong>2.1.08 — Version.</strong> Each Skill <em>SHOULD</em> have exactly one non-empty <code>xsd:string</code> <code>schema:version</code> identifying the described revision.</p>
+<p class="check"><strong>Assessment: RDF.</strong> Recommended schema:version; maxCount 1 and datatype when present.</p>
+<p class="note">No version-number syntax is prescribed. A version label is not by itself proof that the artefacts are immutable.</p>
+<p class="req" id="2.1.09"><a class="frag" href="#2.1.09" aria-label="Link to requirement 2.1.09">§</a> <strong>2.1.09 — Publication status.</strong> Each Skill <em>SHOULD</em> have exactly one non-empty textual <code>schema:creativeWorkStatus</code> indicating its publication status.</p>
+<p class="check"><strong>Assessment: RDF + review.</strong> Recommended schema:creativeWorkStatus; maxCount 1 and textual datatype when present.</p>
+<p class="note">No status concept scheme is mandated by this draft. Draft, reviewed and adopted are distinct claims; repository inclusion alone does not establish adoption.</p>
+<p class="req" id="2.1.10"><a class="frag" href="#2.1.10" aria-label="Link to requirement 2.1.10">§</a> <strong>2.1.10 — Language.</strong> Each Skill <em>SHOULD</em> identify the language or languages of its instructions through <code>schema:inLanguage</code>. Each supplied value <em>SHALL</em> be a non-empty <code>xsd:string</code> containing a BCP 47 language tag.</p>
+<p class="check"><strong>Assessment: RDF + language check.</strong> Recommended schema:inLanguage; datatype and non-empty text; BCP 47 checking requires an appropriate implementation.</p>
+<p class="note">This describes the instructions, not a restriction on the language of all future inputs or outputs.</p>
+<p class="req" id="2.1.11"><a class="frag" href="#2.1.11" aria-label="Link to requirement 2.1.11">§</a> <strong>2.1.11 — Licence.</strong> Each Skill <em>SHOULD</em> state its reuse licence through <code>schema:license</code>. Each value <em>SHALL</em> be an IRI identifying a licence resource, an external document URL typed <code>xsd:anyURI</code>, or non-empty textual licence terms.</p>
+<p class="check"><strong>Assessment: RDF + review.</strong> Recommended schema:license; node/datatype alternatives; review of scope and permissions.</p>
+<p class="note">The licence should make clear whether it covers instructions, code and supporting resources. This document makes no assumption that the Skill’s licence covers third-party source material.</p>
+<p class="req" id="2.1.12"><a class="frag" href="#2.1.12" aria-label="Link to requirement 2.1.12">§</a> <strong>2.1.12 — Code repository.</strong> Each Skill <em>SHOULD</em> identify a source repository through <code>schema:codeRepository</code>. Each supplied value <em>SHALL</em> be a non-empty absolute HTTP or HTTPS URL literal typed <code>xsd:anyURI</code>.</p>
+<p class="check"><strong>Assessment: RDF + retrieval.</strong> Recommended schema:codeRepository; datatype and URL form. Repository availability is a separate retrieval check.</p>
+<p class="note">The typed-literal convention distinguishes an external web location from an RDF entity to be described or routed by the publishing system.</p>
+</section>
+<section id="instructions"><h3>2.2 Instruction artefacts and portable packaging</h3>
+<p class="req" id="2.2.01"><a class="frag" href="#2.2.01" aria-label="Link to requirement 2.2.01">§</a> <strong>2.2.01 — Instruction encoding.</strong> Each Skill <em>SHALL</em> identify at least one instruction artefact with <code>schema:encoding</code>. Each such artefact <em>SHALL</em> have an IRI, be typed <code>schema:MediaObject</code>, identify its Skill with <code>schema:about</code>, and have exactly one <code>schema:encodingFormat</code> value, expressed either as a non-empty <code>xsd:string</code> media type or as an IRI identifying the format.</p>
+<p class="check"><strong>Assessment: RDF.</strong> schema:encoding: minCount 1; validate each artefact’s IRI, type, about link and single format value; permit the string or IRI alternative.</p>
+<p class="note">An artefact is distinct from the Skill it encodes. More than one encoding is permitted.</p>
+<p class="req" id="2.2.02"><a class="frag" href="#2.2.02" aria-label="Link to requirement 2.2.02">§</a> <strong>2.2.02 — Markdown entry point.</strong> A Skill package <em>SHALL</em> provide a <code>SKILL.md</code> instruction entry point, identify it through the Skill’s <code>schema:encoding</code>, and describe its <code>schema:encodingFormat</code> as either the <code>xsd:string</code> literal <code>"text/markdown"</code> or the IRI <code>&lt;https://www.iana.org/assignments/media-types/text/markdown&gt;</code>.</p>
+<p class="check"><strong>Assessment: RDF + files.</strong> Accept either specified Markdown format value in RDF; inspect the package for the actual SKILL.md file.</p>
+<p class="note">This is an initial packaging choice based on the reviewed VocPub Definition Skill. People may read and use the same instructions as software agents.</p>
+<p class="req" id="2.2.03"><a class="frag" href="#2.2.03" aria-label="Link to requirement 2.2.03">§</a> <strong>2.2.03 — Agent Skills format.</strong> The <code>SKILL.md</code> entry point <em>SHALL</em> follow the <a href="https://agentskills.io/specification">Agent Skills format</a>, with YAML frontmatter containing valid <code>name</code> and <code>description</code> fields followed by Markdown instructions. The frontmatter <code>name</code> <em>SHALL</em> match the containing package directory name.</p>
+<p class="check"><strong>Assessment: Files.</strong> Parse Markdown/YAML and check the selected Agent Skills specification; not a graph-only SHACL check.</p>
+<p class="note">The external format is a dependency, not a claim that its maintainers endorse SkillPub. Record the format version or retrieved revision when validating a release.</p>
+<p class="req" id="2.2.04"><a class="frag" href="#2.2.04" aria-label="Link to requirement 2.2.04">§</a> <strong>2.2.04 — Metadata discovery.</strong> A Skill package <em>SHOULD</em> provide its RDF description as <code>metadata.ttl</code>, and the entry point <em>SHOULD</em> link to that description. An Agent Skills frontmatter <code>metadata.semantic-metadata</code> string <em>MAY</em> provide the relative location.</p>
+<p class="check"><strong>Assessment: Files + RDF.</strong> Check discovery links and Turtle syntax; compare the discovered Skill IRI with the entry point’s semantic description.</p>
+<p class="note">The metadata.semantic-metadata key follows the reviewed example. No new standard frontmatter field is claimed.</p>
+<p class="req" id="2.2.05"><a class="frag" href="#2.2.05" aria-label="Link to requirement 2.2.05">§</a> <strong>2.2.05 — Supporting resources.</strong> A Skill package <em>MAY</em> include scripts, references, assets, examples and tests. References to package-local files made by its instructions <em>SHALL</em> resolve within the published package.</p>
+<p class="check"><strong>Assessment: Files.</strong> Optional supporting files; inspect referenced paths and their existence.</p>
+<p class="note">Tests within a Skill package assess that particular Skill. SkillPub publication validation and assessment of an actual execution are separate concerns.</p>
+</section>
+<section id="provenance"><h3>2.3 Attribution, sources and development provenance</h3>
+<p class="req" id="2.3.01"><a class="frag" href="#2.3.01" aria-label="Link to requirement 2.3.01">§</a> <strong>2.3.01 — Contributors.</strong> A Skill <em>MAY</em> identify contributors through <code>schema:contributor</code>. Each value <em>SHALL</em> be an IRI describing a <code>schema:Person</code>, <code>schema:Organization</code> or <code>schema:SoftwareApplication</code>.</p>
+<p class="check"><strong>Assessment: RDF + review.</strong> Optional schema:contributor; validate node kind and agent class when present.</p>
+<p class="note">SkillPub permits software applications as contributors alongside people and organisations. This is an explicit SkillPub choice extending Schema.org’s documented Person/Organization expectations, rather than an existing Schema.org convention. PROV-O supports further software-agent attribution.</p>
+<p class="req" id="2.3.02"><a class="frag" href="#2.3.02" aria-label="Link to requirement 2.3.02">§</a> <strong>2.3.02 — Origins.</strong> Each Skill <em>SHALL</em> describe its origins through at least one of <code>schema:citation</code>, <code>prov:wasDerivedFrom</code> or <code>skos:historyNote</code>. A history note <em>SHALL</em> be non-empty textual content; a derivation value <em>SHALL</em> identify a resource by IRI.</p>
+<p class="check"><strong>Assessment: RDF + review.</strong> Alternative property presence; validate value kinds; editorial verification of the provenance claim.</p>
+<p class="note">A newly authored Skill can state that origin in a history note. Citing related work does not establish that the instructions were derived from it.</p>
+<p class="req" id="2.3.03"><a class="frag" href="#2.3.03" aria-label="Link to requirement 2.3.03">§</a> <strong>2.3.03 — Citations.</strong> A Skill <em>MAY</em> cite requirements, standards and other sources using <code>schema:citation</code>. Each citation <em>SHALL</em> be an IRI identifying a resource, an external document URL typed <code>xsd:anyURI</code>, or non-empty bibliographic text.</p>
+<p class="check"><strong>Assessment: RDF + retrieval/review.</strong> Optional schema:citation; validate node/datatype alternatives. Test external links and assess whether they support the instructions separately.</p>
+<p class="note">For a hyperlink to a document or passage, use an xsd:anyURI literal. For example: <code>"https://linked.data.gov.au/def/vocpub/spec#2.3.01"^^xsd:anyURI</code>. A citation does not assert profile adoption or conformance.</p>
+<p class="req" id="2.3.04"><a class="frag" href="#2.3.04" aria-label="Link to requirement 2.3.04">§</a> <strong>2.3.04 — Development provenance.</strong> A Skill <em>SHOULD</em> record substantive human and software contributions to its development. Recorded software-assisted contributions <em>SHOULD</em> identify a <code>prov:Activity</code>, its responsible agent, the contribution date or known times, and the model, client version and configuration when available.</p>
+<p class="check"><strong>Assessment: RDF + review.</strong> Recommended PROV activity/agent/entity paths; check evidence and recorded uncertainty.</p>
+<p class="note">Keep reusable Skills, development activities and later Skill executions distinct. Group each contribution’s model, settings and environment together. Use dcterms:date for day-only evidence; prov:atTime on Usage and activity start/end properties require xsd:dateTime. Unknown values are recorded as unknown rather than invented. Detailed hardware metadata is optional.</p>
+<p class="req" id="2.3.05"><a class="frag" href="#2.3.05" aria-label="Link to requirement 2.3.05">§</a> <strong>2.3.05 — Reproducible revisions.</strong> A published Skill revision <em>SHOULD</em> identify an immutable instruction artefact or retained snapshot that can be recovered independently of a mutable latest-version location.</p>
+<p class="check"><strong>Assessment: Publication/retrieval.</strong> Commit-pinned artefacts, release snapshots or retained content digests with retrievable content; not established by a version literal alone.</p>
+<p class="note">A digest identifies bytes but does not by itself make those bytes available. Capture exact revisions in development and execution records when possible.</p>
+</section>
+<section id="optional"><h3>2.4 Optional description and profile integration</h3>
+<p class="req" id="2.4.01"><a class="frag" href="#2.4.01" aria-label="Link to requirement 2.4.01">§</a> <strong>2.4.01 — Subject and additional type.</strong> A Skill <em>MAY</em> describe its subject matter through <code>schema:about</code> and its additional classification through <code>schema:additionalType</code>. Each <code>schema:additionalType</code> value <em>SHALL</em> be an IRI identifying an RDF class.</p>
+<p class="check"><strong>Assessment: RDF + review.</strong> Optional additionalType; IRI values. Verify the intended class meaning against its defining vocabulary.</p>
+<p class="note">An additional type is a class the Skill belongs to. A SKOS subject concept is not automatically such a class; use schema:about for subject matter. No Skill-type vocabulary is required by this draft.</p>
+<p class="req" id="2.4.02"><a class="frag" href="#2.4.02" aria-label="Link to requirement 2.4.02">§</a> <strong>2.4.02 — Structured steps.</strong> A Skill <em>MAY</em> describe procedural steps using <code>schema:step</code>. Each step represented as a <code>schema:HowToStep</code> <em>SHALL</em> have non-empty textual <code>schema:name</code> and <code>schema:text</code> values. Where numeric positions are supplied, each <code>schema:position</code> <em>SHALL</em> be a positive <code>xsd:integer</code> unique among the Skill’s steps.</p>
+<p class="check"><strong>Assessment: RDF + review.</strong> Optional step nodes; check step content, integer positions and duplicate positions; compare with the instructions.</p>
+<p class="note">The Markdown remains the instruction entry point. An RDF summary of steps should not silently become a competing procedure.</p>
+<p class="req" id="2.4.03"><a class="frag" href="#2.4.03" aria-label="Link to requirement 2.4.03">§</a> <strong>2.4.03 — Offering profile guidance.</strong> A profile <em>MAY</em> offer a Skill’s instructions as guidance through <code>prof:hasResource</code> pointing to a <code>prof:ResourceDescriptor</code>. Such a descriptor <em>SHALL</em> identify its artefact with <code>prof:hasArtifact</code> and include <code>role:guidance</code> among its <code>prof:hasRole</code> values.</p>
+<p class="check"><strong>Assessment: RDF + governance review.</strong> Conditional descriptor class and required paths; publisher approval is an editorial/governance check.</p>
+<p class="note">The profile-to-descriptor relationship belongs to the adopting profile’s authorised publication. A proposed descriptor alone does not assert adoption. Neither the Skill nor its instruction file is required to be a prof:Profile.</p>
+</section>
+</section>
+<section id="validation">
+<h2>3. Validation development</h2>
+<p>This section is informative. No executable conformance test is supplied yet.</p>
+<ul>
+<li>Shapes <em>SHOULD</em> reference the applicable numbered specification requirements in structured metadata, for example using <code>schema:citation</code> with a document or passage URL expressed as an <code>xsd:anyURI</code> literal. Shape IRIs, names and messages <em>MAY</em> also include requirement identifiers; no naming pattern is prescribed here. Separate citations allow requirement references to be maintained without requiring a change to a shape’s identifier or name. Keep graph constraints separate from file-system, network and editorial checks.</li>
+<li>Test both valid and invalid examples for required fields, optional-field value restrictions, multiple languages, external URL literals, software attribution and empty target selection.</li>
+<li>A possible SHACL policy is to report failed SHALL constraints at <code>sh:Violation</code> and omitted SHOULD recommendations at <code>sh:Warning</code>. A MAY feature has no minimum-count requirement, while mandatory constraints on its supplied values can still produce Violations.</li>
+<li>Preserve the raw validation report. Under SHACL 1.0, <code>sh:conforms</code> can be false even for warning-only results; publication acceptance policy is a separate decision. A structural pass is not an assertion of semantic adequacy or procedural compliance.</li>
+</ul>
+<p>A shape may cite several requirements, and several shapes may implement one requirement. SHACL provides no dedicated core property for this mapping. <code>sh:name</code> is a human-readable label for a property in its shape context; it is not the shape IRI. <code>sh:message</code> supplies validation-message text. <code>sh:sourceShape</code> can identify the shape in a validation result, allowing a reporting tool to retrieve its citations from the shapes graph; arbitrary citation annotations are not automatically copied into standard validation reports.</p>
+<p>Preserve each released shapes graph with its corresponding specification revision. When a draft is rearranged, update its requirement citations; do not rewrite citations in previously released validation artefacts. Links to an immutable specification revision can preserve the meaning of historical results.</p>
+<p class="editor-note" id="review-decisions"><strong>Design decisions confirmed by Les Kneebone on 7 December 2026:</strong> the mandatory versus recommended metadata; the single-name rule; multilingual descriptions; creator/publisher and software-contributor treatment; the required Markdown package; and identification of immutable revisions are accepted for this draft. Detailed desktop provenance in the ontology is an example of available evidence, not a mandatory hardware-disclosure policy. The profile IRI remains unsettled. SkillPub’s release licence is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and no formal relationship to other publication profiles is asserted.</p>
+<p>The SkillPub licence applies to this specification, the ontology and original repository material as described in <a href="LICENSE">LICENSE</a>. It does not require independently published Skills to use that same licence; their own licence metadata is addressed in <a href="#2.1.11">2.1.11</a>. Offering Skill instructions as guidance under <a href="#2.4.03">2.4.03</a> does not establish a formal relationship between SkillPub and the adopting profile.</p>
+</section>
+<section id="references">
+<h2>References and drafting sources</h2>
+<ul>
+<li><a href="ontology.ttl">SkillPub ontology draft</a> — current local modelling basis.</li>
+<li><a href="https://github.com/Kurrawong/semantic-background/tree/573c21e7acd32eda88e9a30e259eac1c915aef21/resources/skills/vocpub-definition">VocPub Definition Skill at commit 573c21e</a> — reviewed instance used as the publication precedent.</li>
+<li><a href="https://github.com/AGLDWG/vocpub-profile/blob/34823bc7d97bf4df99dad062fd7b5b7b025d9d54/specification.html">VocPub specification at commit 34823bc</a> — metadata patterns and corrected requirement targets.</li>
+<li><a href="https://github.com/AGLDWG/ontpub-profile/blob/ab4d9ba38276350bfbaa67deb1cffcfca8deaa1d/specification.html">OntPub specification at commit ab4d9ba</a> — common publication metadata.</li>
+<li><a href="https://github.com/AGLDWG/valpub-profile/blob/c60ca52e064b96cebabcea616c1e1a36251a7b75/specification.html">ValPub specification at commit c60ca52</a> — common publication metadata.</li>
+<li><a href="https://agentskills.io/specification">Agent Skills specification</a> — portable instruction packaging; consulted 6 December 2026.</li>
+<li><a href="https://schema.org/">Schema.org</a>, including <a href="https://schema.org/additionalType">additionalType</a> and <a href="https://schema.org/contributor">contributor</a> — consulted 6 December 2026.</li>
+<li><a href="https://www.w3.org/TR/prov-o/">PROV-O</a>, <a href="https://www.w3.org/TR/dx-prof/">PROF</a> and <a href="https://www.w3.org/TR/shacl/">SHACL</a> — provenance, resource descriptions and prospective validation.</li>
+</ul>
+</section>
+</main>
+<footer id="footer">Layout and requirement-link styling adapted from the Australian Government Linked Data Working Group’s <a href="https://github.com/AGLDWG/vocpub-profile/tree/34823bc7d97bf4df99dad062fd7b5b7b025d9d54">VocPub profile</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. SkillPub is an independent working draft; no AGLDWG logo or adoption claim is used.</footer>
+</body>
+</html>
