@@ -1,0 +1,1392 @@
+# SkillPub RDF publication validator — 0.1.0-draft, 2026-12-07.
+# Temporary example.org identifiers; no registered profile IRI or adoption claim.
+# CC BY 4.0. See LICENSE and tests/README.md.
+# Rules are referenced through schema:citation, not encoded in shape names.
+# Validation requires SHACL-SPARQL support. No inference or external imports
+# are required. Empty data is deliberately rejected by the SkillInput guard.
+# The graph is owl:Ontology only: the current ValPub validator incorrectly
+# limits an ontology to one rdf:type. SHACL needs no explicit ShapesGraph type.
+# Non-RDF portions of requirements are listed in tests/README.md.
+
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skillpub: <https://example.org/skillpub/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX v: <https://example.org/skillpub/validator/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+v:EncodingAboutSkill
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Each encoding must identify the Skill it encodes with schema:about."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Each encoding must identify the Skill it encodes with schema:about."@en ;
+    sh:message "Each encoding must identify the Skill it encodes with schema:about."@en ;
+    sh:name "Encoding about its Skill"@en ;
+    sh:severity sh:Violation ;
+    sh:sparql v:EncodingBacklink ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.2.01"^^xsd:anyURI ;
+    schema:name "Encoding about its Skill"@en ;
+.
+
+v:MarkdownEntryPoint
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill must identify at least one Markdown instruction encoding; file existence and SKILL.md naming require a package check."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill must identify at least one Markdown instruction encoding; file existence and SKILL.md naming require a package check."@en ;
+    sh:message "A Skill must identify at least one Markdown instruction encoding; file existence and SKILL.md naming require a package check."@en ;
+    sh:name "Markdown instruction entry point"@en ;
+    sh:path schema:encoding ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedValueShape v:MarkdownEncoding ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.2.02"^^xsd:anyURI ;
+    schema:name "Markdown instruction entry point"@en ;
+.
+
+v:ProfileGuidance
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A profile offering Skill instructions must use a guidance descriptor with an artefact."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A profile offering Skill instructions must use a guidance descriptor with an artefact."@en ;
+    sh:message "A profile offering Skill instructions must use a guidance descriptor with an artefact."@en ;
+    sh:name "Offering Skill guidance"@en ;
+    sh:severity sh:Violation ;
+    sh:sparql v:GuidanceDescriptor ;
+    sh:targetSubjectsOf prof:hasResource ;
+    schema:citation "specification.html#2.4.03"^^xsd:anyURI ;
+    schema:name "Offering Skill guidance"@en ;
+.
+
+v:SkillAdditionalType
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Each supplied additional type must be a class IRI; class semantics require review."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Each supplied additional type must be a class IRI; class semantics require review."@en ;
+    sh:message "Each supplied additional type must be a class IRI; class semantics require review."@en ;
+    sh:name "Additional Skill class"@en ;
+    sh:node v:ResourceIRI ;
+    sh:path schema:additionalType ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.4.01"^^xsd:anyURI ;
+    schema:name "Additional Skill class"@en ;
+.
+
+v:SkillCitation
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Citations must be IRIs, absolute URL literals or non-empty bibliographic text."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Citations must be IRIs, absolute URL literals or non-empty bibliographic text."@en ;
+    sh:message "Citations must be IRIs, absolute URL literals or non-empty bibliographic text."@en ;
+    sh:name "Skill citations"@en ;
+    sh:node v:CitationOrLicence ;
+    sh:path schema:citation ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.3.03"^^xsd:anyURI ;
+    schema:name "Skill citations"@en ;
+.
+
+v:SkillContributor
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Any contributor must be a named, IRI-identified person, organisation or software application."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Any contributor must be a named, IRI-identified person, organisation or software application."@en ;
+    sh:message "Any contributor must be a named, IRI-identified person, organisation or software application."@en ;
+    sh:name "Skill contributors"@en ;
+    sh:node v:ContributorAgent ;
+    sh:path schema:contributor ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.3.01"^^xsd:anyURI ;
+    schema:name "Skill contributors"@en ;
+.
+
+v:SkillCreated
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill must have exactly one creation date of a permitted datatype."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill must have exactly one creation date of a permitted datatype."@en ;
+    sh:maxCount 1 ;
+    sh:message "A Skill must have exactly one creation date of a permitted datatype."@en ;
+    sh:minCount 1 ;
+    sh:name "Skill creation date"@en ;
+    sh:node v:PublicationDate ;
+    sh:path schema:dateCreated ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.04"^^xsd:anyURI ;
+    schema:name "Skill creation date"@en ;
+.
+
+v:SkillCreator
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill must identify at least one creator with a permitted agent class and name."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill must identify at least one creator with a permitted agent class and name."@en ;
+    sh:message "A Skill must identify at least one creator with a permitted agent class and name."@en ;
+    sh:minCount 1 ;
+    sh:name "Skill creator"@en ;
+    sh:node v:ResponsibleAgent ;
+    sh:path schema:creator ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.05"^^xsd:anyURI ;
+    schema:name "Skill creator"@en ;
+.
+
+v:SkillDerivation
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Derivation sources must be identified by IRI."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Derivation sources must be identified by IRI."@en ;
+    sh:message "Derivation sources must be identified by IRI."@en ;
+    sh:name "Skill derivation"@en ;
+    sh:node v:ResourceIRI ;
+    sh:path prov:wasDerivedFrom ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.3.02"^^xsd:anyURI ;
+    schema:name "Skill derivation"@en ;
+.
+
+v:SkillDescription
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Descriptions must be a single plain string or non-empty language-tagged strings, unique per language."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Descriptions must be a single plain string or non-empty language-tagged strings, unique per language."@en ;
+    sh:message "Descriptions must be a single plain string or non-empty language-tagged strings, unique per language."@en ;
+    sh:name "Skill description"@en ;
+    sh:or (
+        v:PlainDescription
+        v:LanguageDescriptions
+    ) ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.03"^^xsd:anyURI ;
+    schema:name "Skill description"@en ;
+.
+
+v:SkillEncoding
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill must identify at least one correctly described instruction artefact."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill must identify at least one correctly described instruction artefact."@en ;
+    sh:message "A Skill must identify at least one correctly described instruction artefact."@en ;
+    sh:minCount 1 ;
+    sh:name "Skill instruction encodings"@en ;
+    sh:node v:InstructionArtefact ;
+    sh:path schema:encoding ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.2.01"^^xsd:anyURI ;
+    schema:name "Skill instruction encodings"@en ;
+.
+
+v:SkillHistory
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "History notes must be non-empty textual values."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "History notes must be non-empty textual values."@en ;
+    sh:message "History notes must be non-empty textual values."@en ;
+    sh:name "Skill history"@en ;
+    sh:node v:Text ;
+    sh:path skos:historyNote ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.3.02"^^xsd:anyURI ;
+    schema:name "Skill history"@en ;
+.
+
+v:SkillIdentity
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill must have an IRI and explicit skillpub:Skill typing."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill must have an IRI and explicit skillpub:Skill typing."@en ;
+    sh:message "A Skill must have an IRI and explicit skillpub:Skill typing."@en ;
+    sh:name "Skill identity"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.01"^^xsd:anyURI ;
+    schema:name "Skill identity"@en ;
+.
+
+v:SkillInput
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The supplied graph must contain at least one explicitly typed skillpub:Skill."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "The supplied graph must contain at least one explicitly typed skillpub:Skill."@en ;
+    sh:message "The supplied graph must contain at least one explicitly typed skillpub:Skill."@en ;
+    sh:name "Skill input"@en ;
+    sh:severity sh:Violation ;
+    sh:sparql v:SkillPresence ;
+    sh:targetNode v:ValidationInput ;
+    schema:citation "specification.html#2.1.01"^^xsd:anyURI ;
+    schema:name "Skill input"@en ;
+.
+
+v:SkillLanguagePresent
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill should supply https://schema.org/inLanguage."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill should supply https://schema.org/inLanguage."@en ;
+    sh:message "A Skill should supply https://schema.org/inLanguage."@en ;
+    sh:minCount 1 ;
+    sh:name "Instruction language availability"@en ;
+    sh:path schema:inLanguage ;
+    sh:severity sh:Warning ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.10"^^xsd:anyURI ;
+    schema:name "Instruction language availability"@en ;
+.
+
+v:SkillLanguageValue
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Any supplied https://schema.org/inLanguage value must have the required form."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:string ;
+    sh:description "Any supplied https://schema.org/inLanguage value must have the required form."@en ;
+    sh:flags "i" ;
+    sh:message "Any supplied https://schema.org/inLanguage value must have the required form."@en ;
+    sh:name "Instruction language"@en ;
+    sh:path schema:inLanguage ;
+    sh:pattern "^(?:en-GB-oed|i-ami|i-bnn|i-default|i-enochian|i-hak|i-klingon|i-lux|i-mingo|i-navajo|i-pwn|i-tao|i-tay|i-tsu|sgn-BE-FR|sgn-BE-NL|sgn-CH-DE|art-lojban|cel-gaulish|no-bok|no-nyn|zh-guoyu|zh-hakka|zh-min|zh-min-nan|zh-xiang|x(?:-[A-Za-z0-9]{1,8})+|(?:[A-Za-z]{2,3}(?:-[A-Za-z]{3}){0,3}|[A-Za-z]{4}|[A-Za-z]{5,8})(?:-[A-Za-z]{4})?(?:-(?:[A-Za-z]{2}|[0-9]{3}))?(?:-(?:[A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*(?:-[0-9A-WY-Za-wy-z](?:-[A-Za-z0-9]{2,8})+)*(?:-x(?:-[A-Za-z0-9]{1,8})+)?)$" ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.10"^^xsd:anyURI ;
+    schema:name "Instruction language"@en ;
+.
+
+v:SkillLicencePresent
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill should supply https://schema.org/license."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill should supply https://schema.org/license."@en ;
+    sh:message "A Skill should supply https://schema.org/license."@en ;
+    sh:minCount 1 ;
+    sh:name "Reuse licence availability"@en ;
+    sh:path schema:license ;
+    sh:severity sh:Warning ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.11"^^xsd:anyURI ;
+    schema:name "Reuse licence availability"@en ;
+.
+
+v:SkillLicenceValue
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Any supplied https://schema.org/license value must have the required form."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Any supplied https://schema.org/license value must have the required form."@en ;
+    sh:message "Any supplied https://schema.org/license value must have the required form."@en ;
+    sh:name "Reuse licence"@en ;
+    sh:node v:CitationOrLicence ;
+    sh:path schema:license ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.11"^^xsd:anyURI ;
+    schema:name "Reuse licence"@en ;
+.
+
+v:SkillModified
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill must have exactly one modification date of a permitted datatype."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill must have exactly one modification date of a permitted datatype."@en ;
+    sh:maxCount 1 ;
+    sh:message "A Skill must have exactly one modification date of a permitted datatype."@en ;
+    sh:minCount 1 ;
+    sh:name "Skill modification date"@en ;
+    sh:node v:PublicationDate ;
+    sh:path schema:dateModified ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.04"^^xsd:anyURI ;
+    schema:name "Skill modification date"@en ;
+.
+
+v:SkillName
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill must have exactly one non-empty textual schema:name."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill must have exactly one non-empty textual schema:name."@en ;
+    sh:maxCount 1 ;
+    sh:message "A Skill must have exactly one non-empty textual schema:name."@en ;
+    sh:minCount 1 ;
+    sh:name "Skill name"@en ;
+    sh:node v:Text ;
+    sh:path schema:name ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.02"^^xsd:anyURI ;
+    schema:name "Skill name"@en ;
+.
+
+v:SkillOrigins
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill must describe its origins through a citation, derivation or history note."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill must describe its origins through a citation, derivation or history note."@en ;
+    sh:message "A Skill must describe its origins through a citation, derivation or history note."@en ;
+    sh:name "Skill origins"@en ;
+    sh:or (
+        v:OriginCitation
+        v:OriginDerivation
+        v:OriginHistory
+    ) ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.3.02"^^xsd:anyURI ;
+    schema:name "Skill origins"@en ;
+.
+
+v:SkillPublisher
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill must identify at least one publisher with a permitted agent class and name."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill must identify at least one publisher with a permitted agent class and name."@en ;
+    sh:message "A Skill must identify at least one publisher with a permitted agent class and name."@en ;
+    sh:minCount 1 ;
+    sh:name "Skill publisher"@en ;
+    sh:node v:ResponsibleAgent ;
+    sh:path schema:publisher ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.06"^^xsd:anyURI ;
+    schema:name "Skill publisher"@en ;
+.
+
+v:SkillRepositoryPresent
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill should supply https://schema.org/codeRepository."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill should supply https://schema.org/codeRepository."@en ;
+    sh:message "A Skill should supply https://schema.org/codeRepository."@en ;
+    sh:minCount 1 ;
+    sh:name "Source repository availability"@en ;
+    sh:path schema:codeRepository ;
+    sh:severity sh:Warning ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.12"^^xsd:anyURI ;
+    schema:name "Source repository availability"@en ;
+.
+
+v:SkillRepositoryValue
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Any supplied https://schema.org/codeRepository value must have the required form."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Any supplied https://schema.org/codeRepository value must have the required form."@en ;
+    sh:message "Any supplied https://schema.org/codeRepository value must have the required form."@en ;
+    sh:name "Source repository"@en ;
+    sh:node v:RepositoryURL ;
+    sh:path schema:codeRepository ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.12"^^xsd:anyURI ;
+    schema:name "Source repository"@en ;
+.
+
+v:SkillStatus
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill should have exactly one non-empty textual publication status."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill should have exactly one non-empty textual publication status."@en ;
+    sh:maxCount 1 ;
+    sh:message "A Skill should have exactly one non-empty textual publication status."@en ;
+    sh:minCount 1 ;
+    sh:name "Skill publication status"@en ;
+    sh:node v:Text ;
+    sh:path schema:creativeWorkStatus ;
+    sh:severity sh:Warning ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.09"^^xsd:anyURI ;
+    schema:name "Skill publication status"@en ;
+.
+
+v:SkillSteps
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Optional HowToStep nodes must satisfy their descriptive constraints."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Optional HowToStep nodes must satisfy their descriptive constraints."@en ;
+    sh:message "Optional HowToStep nodes must satisfy their descriptive constraints."@en ;
+    sh:name "Skill steps"@en ;
+    sh:node v:OptionalStepDescription ;
+    sh:path schema:step ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.4.02"^^xsd:anyURI ;
+    schema:name "Skill steps"@en ;
+.
+
+v:SkillType
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A selected Skill must be explicitly typed skillpub:Skill."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A selected Skill must be explicitly typed skillpub:Skill."@en ;
+    sh:hasValue skillpub:Skill ;
+    sh:message "A selected Skill must be explicitly typed skillpub:Skill."@en ;
+    sh:name "Skill type"@en ;
+    sh:path rdf:type ;
+    sh:severity sh:Violation ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.01"^^xsd:anyURI ;
+    schema:name "Skill type"@en ;
+.
+
+v:SkillVersion
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Skill should have exactly one non-empty string version."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Skill should have exactly one non-empty string version."@en ;
+    sh:maxCount 1 ;
+    sh:message "A Skill should have exactly one non-empty string version."@en ;
+    sh:minCount 1 ;
+    sh:name "Skill version"@en ;
+    sh:node v:PlainText ;
+    sh:path schema:version ;
+    sh:severity sh:Warning ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.1.08"^^xsd:anyURI ;
+    schema:name "Skill version"@en ;
+.
+
+v:UniqueStepPositions
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Numeric positions must be unique among the Skill’s HowToStep nodes."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Numeric positions must be unique among the Skill’s HowToStep nodes."@en ;
+    sh:message "Numeric positions must be unique among the Skill’s HowToStep nodes."@en ;
+    sh:name "Unique step positions"@en ;
+    sh:severity sh:Violation ;
+    sh:sparql v:DuplicateStepPositions ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.4.02"^^xsd:anyURI ;
+    schema:name "Unique step positions"@en ;
+.
+
+v:ArtefactFormat
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Each instruction artefact must have exactly one encoding format."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Each instruction artefact must have exactly one encoding format."@en ;
+    sh:maxCount 1 ;
+    sh:message "Each instruction artefact must have exactly one encoding format."@en ;
+    sh:minCount 1 ;
+    sh:name "Artefact format"@en ;
+    sh:node v:EncodingFormat ;
+    sh:path schema:encodingFormat ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.2.01"^^xsd:anyURI ;
+    schema:name "Artefact format"@en ;
+.
+
+v:ContributorAgent
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Contributors must be IRI-identified people, organisations or software applications with names."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Contributors must be IRI-identified people, organisations or software applications with names."@en ;
+    sh:message "Contributors must be IRI-identified people, organisations or software applications with names."@en ;
+    sh:name "Contributor agent"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:or (
+        v:Person
+        v:Organization
+        v:SoftwareApplication
+    ) ;
+    sh:property v:AgentName ;
+    sh:severity sh:Violation ;
+    schema:citation
+        "specification.html#2.1.07"^^xsd:anyURI ,
+        "specification.html#2.3.01"^^xsd:anyURI ;
+    schema:name "Contributor agent"@en ;
+.
+
+v:DateDate
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must use http://www.w3.org/2001/XMLSchema#date."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:date ;
+    sh:description "The value must use http://www.w3.org/2001/XMLSchema#date."@en ;
+    sh:message "The value must use http://www.w3.org/2001/XMLSchema#date."@en ;
+    sh:name "Date value: date"@en ;
+    sh:severity sh:Violation ;
+    schema:name "Date value: date"@en ;
+.
+
+v:DateDateTime
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must use http://www.w3.org/2001/XMLSchema#dateTime."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:dateTime ;
+    sh:description "The value must use http://www.w3.org/2001/XMLSchema#dateTime."@en ;
+    sh:message "The value must use http://www.w3.org/2001/XMLSchema#dateTime."@en ;
+    sh:name "Date value: dateTime"@en ;
+    sh:severity sh:Violation ;
+    schema:name "Date value: dateTime"@en ;
+.
+
+v:DateDateTimeStamp
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must use http://www.w3.org/2001/XMLSchema#dateTimeStamp."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:dateTimeStamp ;
+    sh:description "The value must use http://www.w3.org/2001/XMLSchema#dateTimeStamp."@en ;
+    sh:message "The value must use http://www.w3.org/2001/XMLSchema#dateTimeStamp."@en ;
+    sh:name "Date value: dateTimeStamp"@en ;
+    sh:severity sh:Violation ;
+    schema:name "Date value: dateTimeStamp"@en ;
+.
+
+v:DateGYear
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must use http://www.w3.org/2001/XMLSchema#gYear."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:gYear ;
+    sh:description "The value must use http://www.w3.org/2001/XMLSchema#gYear."@en ;
+    sh:message "The value must use http://www.w3.org/2001/XMLSchema#gYear."@en ;
+    sh:name "Date value: gYear"@en ;
+    sh:severity sh:Violation ;
+    schema:name "Date value: gYear"@en ;
+.
+
+v:DateGYearMonth
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must use http://www.w3.org/2001/XMLSchema#gYearMonth."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:gYearMonth ;
+    sh:description "The value must use http://www.w3.org/2001/XMLSchema#gYearMonth."@en ;
+    sh:message "The value must use http://www.w3.org/2001/XMLSchema#gYearMonth."@en ;
+    sh:name "Date value: gYearMonth"@en ;
+    sh:severity sh:Violation ;
+    schema:name "Date value: gYearMonth"@en ;
+.
+
+v:DescribedHowToStep
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A HowToStep must have textual names and instructions, and positive integer positions when supplied."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A HowToStep must have textual names and instructions, and positive integer positions when supplied."@en ;
+    sh:message "A HowToStep must have textual names and instructions, and positive integer positions when supplied."@en ;
+    sh:name "Described procedural step"@en ;
+    sh:property
+        v:StepName ,
+        v:StepPosition ,
+        v:StepText ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.4.02"^^xsd:anyURI ;
+    schema:name "Described procedural step"@en ;
+.
+
+v:DocumentURL
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must be an absolute URL literal typed xsd:anyURI."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:anyURI ;
+    sh:description "The value must be an absolute URL literal typed xsd:anyURI."@en ;
+    sh:message "The value must be an absolute URL literal typed xsd:anyURI."@en ;
+    sh:name "External document URL"@en ;
+    sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$" ;
+    sh:severity sh:Violation ;
+    schema:name "External document URL"@en ;
+.
+
+v:DuplicateStepPositions
+    a
+        owl:NamedIndividual ,
+        sh:SPARQLConstraint ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Two procedural steps use the same numeric position."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:message "Two procedural steps use the same numeric position."@en ;
+    sh:select """PREFIX schema: <https://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+SELECT DISTINCT $this ?value WHERE {
+ $this schema:step ?a, ?b .
+ ?a rdf:type/rdfs:subClassOf* schema:HowToStep ; schema:position ?value .
+ ?b rdf:type/rdfs:subClassOf* schema:HowToStep ; schema:position ?other .
+ FILTER (?a != ?b && ?value = ?other)
+}""" ;
+    schema:citation "specification.html#2.4.02"^^xsd:anyURI ;
+    schema:name "DuplicateStepPositions"@en ;
+.
+
+v:EncodingBacklink
+    a
+        owl:NamedIndividual ,
+        sh:SPARQLConstraint ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "An instruction encoding does not identify this Skill with schema:about."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:message "An instruction encoding does not identify this Skill with schema:about."@en ;
+    sh:select """PREFIX schema: <https://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+SELECT $this ?path ?value WHERE { BIND(schema:encoding AS ?path) $this schema:encoding ?value . FILTER NOT EXISTS { ?value schema:about $this } }""" ;
+    schema:citation "specification.html#2.2.01"^^xsd:anyURI ;
+    schema:name "EncodingBacklink"@en ;
+.
+
+v:EncodingFormat
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "An encoding format must be a non-empty media-type string or a format IRI."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "An encoding format must be a non-empty media-type string or a format IRI."@en ;
+    sh:message "An encoding format must be a non-empty media-type string or a format IRI."@en ;
+    sh:name "Encoding format"@en ;
+    sh:or (
+        v:MediaTypeText
+        v:ResourceIRI
+    ) ;
+    sh:severity sh:Violation ;
+    schema:name "Encoding format"@en ;
+.
+
+v:GuidanceDescriptor
+    a
+        owl:NamedIndividual ,
+        sh:SPARQLConstraint ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A descriptor offering Skill instructions must be typed prof:ResourceDescriptor and have an artefact and guidance role."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:message "A descriptor offering Skill instructions must be typed prof:ResourceDescriptor and have an artefact and guidance role."@en ;
+    sh:select """PREFIX schema: <https://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+SELECT DISTINCT $this ?value WHERE {
+ $this rdf:type/rdfs:subClassOf* prof:Profile ; prof:hasResource ?value .
+ { ?value schema:about ?skill . ?skill a <https://example.org/skillpub/Skill> }
+ UNION
+ { ?skill a <https://example.org/skillpub/Skill> ; schema:encoding ?artefact . ?value prof:hasArtifact ?artefact }
+ FILTER (NOT EXISTS { ?value rdf:type/rdfs:subClassOf* prof:ResourceDescriptor }
+      || NOT EXISTS { ?value prof:hasArtifact ?file }
+      || NOT EXISTS { ?value prof:hasRole <http://www.w3.org/ns/dx/prof/role/guidance> })
+}""" ;
+    schema:citation "specification.html#2.4.03"^^xsd:anyURI ;
+    schema:name "GuidanceDescriptor"@en ;
+.
+
+v:HowToStepClass
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "This node must be a schema:HowToStep."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:class schema:HowToStep ;
+    sh:description "This node must be a schema:HowToStep."@en ;
+    sh:message "This node must be a schema:HowToStep."@en ;
+    sh:name "HowToStep class"@en ;
+    sh:severity sh:Violation ;
+    schema:name "HowToStep class"@en ;
+.
+
+v:InstructionArtefact
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Instruction artefacts must have IRIs, MediaObject typing and one encoding format."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:class schema:MediaObject ;
+    sh:description "Instruction artefacts must have IRIs, MediaObject typing and one encoding format."@en ;
+    sh:message "Instruction artefacts must have IRIs, MediaObject typing and one encoding format."@en ;
+    sh:name "Instruction artefact"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:property v:ArtefactFormat ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.2.01"^^xsd:anyURI ;
+    schema:name "Instruction artefact"@en ;
+.
+
+v:LanguageDescriptions
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Language-tagged descriptions must be non-empty and unique per language."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Language-tagged descriptions must be non-empty and unique per language."@en ;
+    sh:message "Language-tagged descriptions must be non-empty and unique per language."@en ;
+    sh:minCount 1 ;
+    sh:name "Multilingual descriptions"@en ;
+    sh:node v:LanguageText ;
+    sh:path schema:description ;
+    sh:severity sh:Violation ;
+    sh:uniqueLang true ;
+    schema:citation "specification.html#2.1.03"^^xsd:anyURI ;
+    schema:name "Multilingual descriptions"@en ;
+.
+
+v:MarkdownEncoding
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A Markdown encoding must have an accepted Markdown format."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A Markdown encoding must have an accepted Markdown format."@en ;
+    sh:message "A Markdown encoding must have an accepted Markdown format."@en ;
+    sh:name "Markdown encoding"@en ;
+    sh:property v:MarkdownFormat ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.2.02"^^xsd:anyURI ;
+    schema:name "Markdown encoding"@en ;
+.
+
+v:MarkdownFormat
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The Markdown entry point must use the accepted string or IANA IRI format value."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "The Markdown entry point must use the accepted string or IANA IRI format value."@en ;
+    sh:in (
+        "text/markdown"
+        <https://www.iana.org/assignments/media-types/text/markdown>
+    ) ;
+    sh:maxCount 1 ;
+    sh:message "The Markdown entry point must use the accepted string or IANA IRI format value."@en ;
+    sh:minCount 1 ;
+    sh:name "Markdown format"@en ;
+    sh:path schema:encodingFormat ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.2.02"^^xsd:anyURI ;
+    schema:name "Markdown format"@en ;
+.
+
+v:MediaTypeText
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The format string must have a media-type type/subtype form."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:string ;
+    sh:description "The format string must have a media-type type/subtype form."@en ;
+    sh:message "The format string must have a media-type type/subtype form."@en ;
+    sh:name "Media type text"@en ;
+    sh:pattern "^[^\\s/;]+/[^\\s/;]+(?:[ ]*;[^\\r\\n]+)?$" ;
+    sh:severity sh:Violation ;
+    schema:name "Media type text"@en ;
+.
+
+v:OptionalStepDescription
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "HowToStep representations must be described; other schema:step representations remain permitted."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "HowToStep representations must be described; other schema:step representations remain permitted."@en ;
+    sh:message "HowToStep representations must be described; other schema:step representations remain permitted."@en ;
+    sh:name "Optional step description"@en ;
+    sh:or (
+        v:OtherStepRepresentation
+        v:DescribedHowToStep
+    ) ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.4.02"^^xsd:anyURI ;
+    schema:name "Optional step description"@en ;
+.
+
+v:OriginCitation
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "At least one https://schema.org/citation value is needed for this origin alternative."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "At least one https://schema.org/citation value is needed for this origin alternative."@en ;
+    sh:message "At least one https://schema.org/citation value is needed for this origin alternative."@en ;
+    sh:minCount 1 ;
+    sh:name "Origin: Citation"@en ;
+    sh:path schema:citation ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.3.02"^^xsd:anyURI ;
+    schema:name "Origin: Citation"@en ;
+.
+
+v:OriginDerivation
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "At least one http://www.w3.org/ns/prov#wasDerivedFrom value is needed for this origin alternative."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "At least one http://www.w3.org/ns/prov#wasDerivedFrom value is needed for this origin alternative."@en ;
+    sh:message "At least one http://www.w3.org/ns/prov#wasDerivedFrom value is needed for this origin alternative."@en ;
+    sh:minCount 1 ;
+    sh:name "Origin: Derivation"@en ;
+    sh:path prov:wasDerivedFrom ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.3.02"^^xsd:anyURI ;
+    schema:name "Origin: Derivation"@en ;
+.
+
+v:OriginHistory
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "At least one http://www.w3.org/2004/02/skos/core#historyNote value is needed for this origin alternative."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "At least one http://www.w3.org/2004/02/skos/core#historyNote value is needed for this origin alternative."@en ;
+    sh:message "At least one http://www.w3.org/2004/02/skos/core#historyNote value is needed for this origin alternative."@en ;
+    sh:minCount 1 ;
+    sh:name "Origin: History"@en ;
+    sh:path skos:historyNote ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.3.02"^^xsd:anyURI ;
+    schema:name "Origin: History"@en ;
+.
+
+v:OtherStepRepresentation
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "This step is not represented as a schema:HowToStep."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "This step is not represented as a schema:HowToStep."@en ;
+    sh:message "This step is not represented as a schema:HowToStep."@en ;
+    sh:name "Other step representation"@en ;
+    sh:not v:HowToStepClass ;
+    sh:severity sh:Violation ;
+    schema:name "Other step representation"@en ;
+.
+
+v:PlainDescription
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A plain description must be exactly one non-empty xsd:string."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A plain description must be exactly one non-empty xsd:string."@en ;
+    sh:maxCount 1 ;
+    sh:message "A plain description must be exactly one non-empty xsd:string."@en ;
+    sh:minCount 1 ;
+    sh:name "Plain description"@en ;
+    sh:node v:PlainText ;
+    sh:path schema:description ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.1.03"^^xsd:anyURI ;
+    schema:name "Plain description"@en ;
+.
+
+v:RepositoryURL
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must be an absolute HTTP or HTTPS URL literal typed xsd:anyURI."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:anyURI ;
+    sh:description "The value must be an absolute HTTP or HTTPS URL literal typed xsd:anyURI."@en ;
+    sh:message "The value must be an absolute HTTP or HTTPS URL literal typed xsd:anyURI."@en ;
+    sh:name "Repository URL"@en ;
+    sh:pattern "^https?://[^\\s/?#]+[^\\s]*$" ;
+    sh:severity sh:Violation ;
+    schema:name "Repository URL"@en ;
+.
+
+v:SkillPresence
+    a
+        owl:NamedIndividual ,
+        sh:SPARQLConstraint ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "No explicitly typed Skill was found; empty target selection is not successful validation."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:message "No explicitly typed Skill was found; empty target selection is not successful validation."@en ;
+    sh:select """PREFIX schema: <https://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+SELECT $this WHERE { FILTER NOT EXISTS { ?skill a <https://example.org/skillpub/Skill> } }""" ;
+    schema:citation "specification.html#2.1.01"^^xsd:anyURI ;
+    schema:name "SkillPresence"@en ;
+.
+
+v:SoftwareApplication
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The agent must be typed schema:SoftwareApplication."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:class schema:SoftwareApplication ;
+    sh:description "The agent must be typed schema:SoftwareApplication."@en ;
+    sh:message "The agent must be typed schema:SoftwareApplication."@en ;
+    sh:name "Software application"@en ;
+    sh:severity sh:Violation ;
+    schema:name "Software application"@en ;
+.
+
+v:StepName
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A HowToStep must have non-empty textual https://schema.org/name values."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A HowToStep must have non-empty textual https://schema.org/name values."@en ;
+    sh:message "A HowToStep must have non-empty textual https://schema.org/name values."@en ;
+    sh:minCount 1 ;
+    sh:name "Step name"@en ;
+    sh:node v:Text ;
+    sh:path schema:name ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.4.02"^^xsd:anyURI ;
+    schema:name "Step name"@en ;
+.
+
+v:StepPosition
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Any HowToStep position must be a positive xsd:integer."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:integer ;
+    sh:description "Any HowToStep position must be a positive xsd:integer."@en ;
+    sh:message "Any HowToStep position must be a positive xsd:integer."@en ;
+    sh:minInclusive 1 ;
+    sh:name "Step position"@en ;
+    sh:path schema:position ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.4.02"^^xsd:anyURI ;
+    schema:name "Step position"@en ;
+.
+
+v:StepText
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A HowToStep must have non-empty textual https://schema.org/text values."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "A HowToStep must have non-empty textual https://schema.org/text values."@en ;
+    sh:message "A HowToStep must have non-empty textual https://schema.org/text values."@en ;
+    sh:minCount 1 ;
+    sh:name "Step text"@en ;
+    sh:node v:Text ;
+    sh:path schema:text ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.4.02"^^xsd:anyURI ;
+    schema:name "Step text"@en ;
+.
+
+v:AgentName
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Every linked creator, publisher or contributor must have non-empty textual schema:name values."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Every linked creator, publisher or contributor must have non-empty textual schema:name values."@en ;
+    sh:message "Every linked creator, publisher or contributor must have non-empty textual schema:name values."@en ;
+    sh:minCount 1 ;
+    sh:name "Agent name"@en ;
+    sh:node v:Text ;
+    sh:path schema:name ;
+    sh:severity sh:Violation ;
+    schema:citation "specification.html#2.1.07"^^xsd:anyURI ;
+    schema:name "Agent name"@en ;
+.
+
+v:CitationOrLicence
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must be an IRI, an absolute xsd:anyURI URL or non-empty text."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "The value must be an IRI, an absolute xsd:anyURI URL or non-empty text."@en ;
+    sh:message "The value must be an IRI, an absolute xsd:anyURI URL or non-empty text."@en ;
+    sh:name "Citation or licence"@en ;
+    sh:or (
+        v:ResourceIRI
+        v:DocumentURL
+        v:Text
+    ) ;
+    sh:severity sh:Violation ;
+    schema:name "Citation or licence"@en ;
+.
+
+v:LanguageText
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must be a non-empty rdf:langString."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype rdf:langString ;
+    sh:description "The value must be a non-empty rdf:langString."@en ;
+    sh:message "The value must be a non-empty rdf:langString."@en ;
+    sh:name "Language-tagged text"@en ;
+    sh:pattern "\\S" ;
+    sh:severity sh:Violation ;
+    schema:name "Language-tagged text"@en ;
+.
+
+v:Organization
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The agent must be typed schema:Organization."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:class schema:Organization ;
+    sh:description "The agent must be typed schema:Organization."@en ;
+    sh:message "The agent must be typed schema:Organization."@en ;
+    sh:name "Organisation"@en ;
+    sh:severity sh:Violation ;
+    schema:name "Organisation"@en ;
+.
+
+v:Person
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The agent must be typed schema:Person."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:class schema:Person ;
+    sh:description "The agent must be typed schema:Person."@en ;
+    sh:message "The agent must be typed schema:Person."@en ;
+    sh:name "Person"@en ;
+    sh:severity sh:Violation ;
+    schema:name "Person"@en ;
+.
+
+v:PublicationDate
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must use a permitted publication-date datatype."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "The value must use a permitted publication-date datatype."@en ;
+    sh:message "The value must use a permitted publication-date datatype."@en ;
+    sh:name "Publication date"@en ;
+    sh:or (
+        v:DateDate
+        v:DateDateTime
+        v:DateDateTimeStamp
+        v:DateGYearMonth
+        v:DateGYear
+    ) ;
+    sh:severity sh:Violation ;
+    schema:name "Publication date"@en ;
+.
+
+v:ResponsibleAgent
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "Creators and publishers must be IRI-identified people or organisations with names."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "Creators and publishers must be IRI-identified people or organisations with names."@en ;
+    sh:message "Creators and publishers must be IRI-identified people or organisations with names."@en ;
+    sh:name "Responsible agent"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:or (
+        v:Person
+        v:Organization
+    ) ;
+    sh:property v:AgentName ;
+    sh:severity sh:Violation ;
+    schema:citation
+        "specification.html#2.1.05"^^xsd:anyURI ,
+        "specification.html#2.1.06"^^xsd:anyURI ,
+        "specification.html#2.1.07"^^xsd:anyURI ;
+    schema:name "Responsible agent"@en ;
+.
+
+v:PlainText
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must be a non-empty xsd:string."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:datatype xsd:string ;
+    sh:description "The value must be a non-empty xsd:string."@en ;
+    sh:message "The value must be a non-empty xsd:string."@en ;
+    sh:name "Plain text"@en ;
+    sh:pattern "\\S" ;
+    sh:severity sh:Violation ;
+    schema:name "Plain text"@en ;
+.
+
+<https://orcid.org/0000-0001-5640-3202>
+    a schema:Person ;
+    schema:email "mailto:leskneebone@outlook.com"^^xsd:anyURI ;
+    schema:name "Les Kneebone" ;
+.
+
+v:ResourceIRI
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must be an IRI."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "The value must be an IRI."@en ;
+    sh:message "The value must be an IRI."@en ;
+    sh:name "Resource IRI"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:severity sh:Violation ;
+    schema:name "Resource IRI"@en ;
+.
+
+v:Text
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "The value must be non-empty plain or language-tagged text."@en ;
+    skos:example "Validate the illustrative RDF in tests/fixtures/skill-valid.ttl with this validator; tests/test_validator.py includes valid alternatives and invalid modifications."@en ;
+    skos:historyNote "Defined for the initial SkillPub RDF publication validator."@en ;
+    sh:description "The value must be non-empty plain or language-tagged text."@en ;
+    sh:message "The value must be non-empty plain or language-tagged text."@en ;
+    sh:name "Text"@en ;
+    sh:or (
+        v:PlainText
+        v:LanguageText
+    ) ;
+    sh:severity sh:Violation ;
+    schema:name "Text"@en ;
+.
+
+skillpub:validator
+    a owl:Ontology ;
+    owl:versionIRI v:0.1.0-draft ;
+    owl:versionInfo "0.1.0-draft: initial validator issued for local review on 7 December 2026." ;
+    skos:historyNote "Drafted from the local SkillPub specification for Les Kneebone, with assistance from OpenAI Codex."@en ;
+    skos:scopeNote "This shapes graph validates RDF metadata only. Relative citation URL literals are interpreted relative to this validator file by documentation tools; RDF parsers do not resolve literal strings. All Skill targets and their linked descriptions must be supplied in the data graph. No profile adoption is asserted."@en ;
+    prov:qualifiedAttribution
+        [
+            a prov:Attribution ;
+            prov:agent
+                [
+                    a
+                        prov:SoftwareAgent ,
+                        schema:SoftwareApplication ;
+                    schema:name "OpenAI Codex" ;
+                ] ;
+        ] ;
+    schema:citation "specification.html"^^xsd:anyURI ;
+    schema:codeRepository "https://github.com/leskneebone/SkillPub"^^xsd:anyURI ;
+    schema:copyrightHolder <https://orcid.org/0000-0001-5640-3202> ;
+    schema:copyrightYear "2026"^^xsd:gYear ;
+    schema:creativeWorkStatus "Draft" ;
+    schema:creator <https://orcid.org/0000-0001-5640-3202> ;
+    schema:dateCreated "2026-12-07"^^xsd:date ;
+    schema:dateIssued "2026-12-07"^^xsd:date ;
+    schema:dateModified "2026-12-07"^^xsd:date ;
+    schema:description "SHACL Core and SPARQL constraints for RDF-checkable SkillPub publication requirements. Package, network, editorial and governance checks are separate."@en ;
+    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:name "SkillPub RDF publication validator"@en ;
+    schema:publisher <https://orcid.org/0000-0001-5640-3202> ;
+    schema:version "0.1.0-draft" ;
+.

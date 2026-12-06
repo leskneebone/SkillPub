@@ -227,7 +227,7 @@ th { background: #f6f1e9; }
 <header id="header"><p><strong>SkillPub</strong> · Working draft · 7 December 2026</p></header>
 <main id="content">
 <h1>SkillPub specification</h1>
-<p class="status"><strong>Working draft.</strong> The initial design decisions were reviewed and confirmed by Les Kneebone on 7 December 2026. These are draft SkillPub requirements, not adopted AGLDWG policy. The profile IRI remains unsettled and no SHACL validator accompanies this draft.</p>
+<p class="status"><strong>Working draft.</strong> The initial design decisions were reviewed and confirmed by Les Kneebone on 7 December 2026. These are draft SkillPub requirements, not adopted AGLDWG policy. The profile IRI remains unsettled. A draft RDF validator is available; package, retrieval and editorial checks remain separate.</p>
 <section id="metadata">
 <h2>Metadata</h2>
 <dl>
@@ -238,6 +238,7 @@ th { background: #f6f1e9; }
 <dt>Author</dt><dd><a href="https://orcid.org/0000-0001-5640-3202">Les Kneebone</a>; drafted with assistance from OpenAI Codex</dd>
 <dt>Repository</dt><dd><a href="https://github.com/leskneebone/SkillPub">leskneebone/SkillPub</a></dd>
 <dt>Licence</dt><dd><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a></dd>
+<dt>Validator</dt><dd><a href="validator.ttl">validator.ttl</a> — <a href="tests/README.md">coverage, use and checks</a></dd>
 <dt>Ontology</dt><dd><a href="ontology.ttl">ontology.ttl</a> — temporary term namespace <code>https://example.org/skillpub/</code></dd>
 </dl>
 </section>
@@ -252,7 +253,7 @@ th { background: #f6f1e9; }
 <p>The uppercase keywords <strong>SHALL</strong>, <strong>SHALL NOT</strong>, <strong>SHOULD</strong> and <strong>MAY</strong> have the meanings given in <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a> as clarified by <a href="https://www.rfc-editor.org/rfc/rfc8174">RFC 8174</a>. SHALL is mandatory, SHOULD is recommended with any justified departure recorded, and MAY permits an optional feature. If an optional feature is present, any SHALL applying to its form still applies.</p>
 <p>A publication satisfies this draft when it meets every applicable SHALL requirement. Checks on RDF, files, retrieval and editorial claims are identified separately. Automated checks alone cannot establish the full publication claim. A SHOULD recommendation omitted or departed from is reported separately; a MAY feature is not required to exist.</p>
 <p>The supplied metadata graph may include agent descriptions and supporting resources and may describe several Skills. Identify the target Skill or Skills explicitly; an empty target selection is not a successful validation. No closed-world ban on additional RDF properties or types is proposed.</p>
-<p>The graph namespace abbreviations below are used throughout. No inference or import regime has yet been prescribed; the explicit metadata checks should be designed to work on supplied descriptions, with subclass handling documented in the future validator.</p>
+<p>The graph namespace abbreviations below are used throughout. The draft validator uses the supplied data graph without external ontology imports or inference preprocessing. It requires explicit Skill typing. Class checks can recognise subclass declarations supplied in the data graph; details and coverage limits are recorded with the validator.</p>
 <table><caption>Namespaces</caption><thead><tr><th scope="col">Prefix</th><th scope="col">Namespace</th></tr></thead><tbody>
 <tr><td><code>skillpub</code></td><td><code>https://example.org/skillpub/</code></td></tr>
 <tr><td><code>schema</code></td><td><code>https://schema.org/</code></td></tr>
@@ -355,7 +356,7 @@ th { background: #f6f1e9; }
 </section>
 <section id="validation">
 <h2>3. Validation development</h2>
-<p>This section is informative. No executable conformance test is supplied yet.</p>
+<p>This section is informative. The draft <a href="validator.ttl">validator.ttl</a> implements the RDF-checkable requirements using SHACL Core and SHACL-SPARQL. See <a href="tests/README.md">validation instructions, tests and coverage limits</a>. It does not establish full package conformance.</p>
 <ul>
 <li>Shapes <em>SHOULD</em> reference the applicable numbered specification requirements in structured metadata, for example using <code>schema:citation</code> with a document or passage URL expressed as an <code>xsd:anyURI</code> literal. Shape IRIs, names and messages <em>MAY</em> also include requirement identifiers; no naming pattern is prescribed here. Separate citations allow requirement references to be maintained without requiring a change to a shape’s identifier or name. Keep graph constraints separate from file-system, network and editorial checks.</li>
 <li>Test both valid and invalid examples for required fields, optional-field value restrictions, multiple languages, external URL literals, software attribution and empty target selection.</li>

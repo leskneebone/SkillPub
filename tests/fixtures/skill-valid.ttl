@@ -1,0 +1,38 @@
+@prefix ex: <https://example.org/skillpub/test/> .
+@prefix sp: <https://example.org/skillpub/> .
+@prefix schema: <https://schema.org/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Illustrative RDF only: no files, public publication or publisher authority
+# are asserted. A graph-validation pass does not check the instruction package.
+ex:skill a sp:Skill ;
+    schema:name "Example definition Skill"@en ;
+    schema:description "Investigate and propose missing definitions."@en,
+        "Examiner et proposer les définitions manquantes."@fr ;
+    schema:dateCreated "2026-12-07"^^xsd:date ;
+    schema:dateModified "2026-12-07"^^xsd:date ;
+    schema:creator ex:editor ;
+    schema:publisher ex:publisher ;
+    schema:contributor ex:application ;
+    schema:version "0.1.0-draft" ;
+    schema:creativeWorkStatus "Draft" ;
+    schema:inLanguage "en-AU" ;
+    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:codeRepository "https://example.org/repository"^^xsd:anyURI ;
+    schema:encoding ex:SKILL.md ;
+    skos:historyNote "An illustrative Skill authored as a validation fixture."@en ;
+    schema:citation "https://linked.data.gov.au/def/vocpub/spec#2.3.01"^^xsd:anyURI ;
+    schema:additionalType ex:ExampleInstructionClass ;
+    schema:step ex:first, ex:second .
+ex:editor a schema:Person ; schema:name "Example editor" .
+ex:publisher a schema:Organization ; schema:name "Example publisher" .
+ex:application a schema:SoftwareApplication ; schema:name "Example assistant" .
+ex:SKILL.md a schema:MediaObject ; schema:about ex:skill ; schema:encodingFormat "text/markdown" .
+ex:first a schema:HowToStep ; schema:name "Inspect"@en ; schema:text "Inspect existing definitions."@en ; schema:position 1 .
+ex:second a schema:HowToStep ; schema:name "Propose"@en ; schema:text "Propose evidence-backed definitions."@en ; schema:position 2 .
+# A conditional guidance descriptor offered by an illustrative profile.
+ex:profile a prof:Profile ; prof:hasResource ex:guidance .
+ex:guidance a prof:ResourceDescriptor ; schema:about ex:skill ; prof:hasArtifact ex:SKILL.md ; prof:hasRole role:guidance .

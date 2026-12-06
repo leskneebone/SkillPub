@@ -1,0 +1,14 @@
+{
+  "checked_on": "2026-12-07",
+  "validator_sha256": "928ccac8f7c90a25d646ce943527d7d1718d6832dfe2e0247ed29d30754361cb",
+  "valpub_source": "https://raw.githubusercontent.com/AGLDWG/valpub-profile/c60ca52e064b96cebabcea616c1e1a36251a7b75/validator.shacl.ttl",
+  "valpub_sha256": "455266624239c9382e50fa7ffd622a190ad65f113f885fbacfd25999158c69ac",
+  "pyshacl": "0.40.2",
+  "rdflib": "7.6.0",
+  "inference": "none",
+  "advanced": false,
+  "conforms": true,
+  "results": 0,
+  "severities": {},
+  "negative_control_rejected": true
+}
