@@ -16,6 +16,19 @@ All shapes are open: additional properties, additional types and unrelated descr
 
 The fixture is illustrative RDF, not a complete instruction package or a claim of publication. It deliberately has no corresponding executable Skill.
 
+## Mandatory metadata discovery (2.2.04)
+
+Run the package-level check as well as RDF validation:
+
+```sh
+python tests/check_package.py resources/care-skill/care-authority-to-control
+kurra shacl validate resources/care-skill/care-authority-to-control/metadata.ttl --shacl validator.ttl
+```
+
+The package checker requires `metadata.ttl` and `SKILL.md`, parses the Turtle, checks an explicitly identified Skill and its Markdown encoding/backlink, and requires a real link from the Markdown body to the packaged metadata. It recognises inline, reference, autolink and HTML links, excluding code examples and image destinations. `metadata.semantic-metadata` is optional and does not replace the required body link. The checker does not validate YAML or the remaining Agent Skills format rules; compare any frontmatter Skill IRI with the RDF identity separately.
+
+For absolute hosted links, supply `--document-url https://host/package/SKILL.md` so the checker can resolve them against the package's published location without fetching anything. Use `--skill-iri IRI` when the graph contains several Skills. Failures are mandatory package errors, not SHACL warnings; RDF validation alone cannot detect a missing file or link. No discovery triple or new predicate is required in the RDF.
+
 ## Behavioural tests
 
 Use an environment containing the versions in `tests/requirements.txt`:
@@ -38,7 +51,9 @@ Inspect report severities rather than the CLI exit code alone. The raw SHACL rep
 | 2.1.08–2.1.12 | Recommended version/status; recommended language/licence/repository presence; supplied-value forms | Version identity, full language-tag validity, licence scope, live repository access |
 | 2.2.01 | Encoding IRI, MediaObject typing, reciprocal Skill link and a single media-type string or format IRI | Whether the artefact actually encodes the instructions; format registration |
 | 2.2.02 | At least one encoding with `"text/markdown"` or the specified IANA IRI | The real `SKILL.md` filename and its contents/existence |
-| 2.2.03–2.2.05 | No graph-only claim of package conformance | Markdown/YAML, directory-name agreement, metadata discovery and local supporting-file paths |
+| 2.2.03 | No graph-only claim of Agent Skills format conformance | Markdown/YAML and directory-name agreement |
+| 2.2.04 | Existing Skill IRI, Markdown encoding and backlink checks also cite this requirement | `check_package.py` checks mandatory files, Turtle and the Markdown-to-metadata link; separately compare any frontmatter Skill IRI |
+| 2.2.05 | No graph-only claim of supporting-file conformance | Local supporting-file paths |
 | 2.3.01–2.3.03 | Contributor types/names; at least one origin property; source, citation and history-note value forms | Attribution accuracy and whether evidence supports the instructions |
 | 2.3.04–2.3.05 | No fixed RDF pattern imposed for these recommendations | Completeness of development provenance; actual revision immutability and recoverability |
 | 2.4.01–2.4.02 | Additional-type IRI form; conditional HowToStep names/text; positive integer positions and per-Skill uniqueness | Meaning of additional classes and agreement with the instructions |
@@ -68,6 +83,6 @@ python tests/check_valpub.py --valpub /path/to/valpub-validator.ttl --report /tm
 
 The check also removes the validator's mandatory name in an in-memory negative control and verifies that ValPub rejects it. `validation-evidence.json` records the checked file hash and result.
 
-The current ValPub implementation limits `rdf:type` to one value on an `owl:Ontology`. Accordingly this validator's publication resource is typed only `owl:Ontology`, not additionally `sh:ShapesGraph`. It is still a SHACL shapes graph; SHACL does not require an explicit `sh:ShapesGraph` triple. All named node shapes, property shapes and SPARQL constraints are additionally typed `owl:NamedIndividual`, so ValPub's current element-metadata rules actually check their publication descriptions. Each has a name, definition, defining ontology, provenance and example pointer.
+The current ValPub implementation limits `rdf:type` to one value on an `owl:Ontology`. Accordingly this validator's publication resource is typed only `owl:Ontology`, not additionally `sh:ShapesGraph`. It is still a SHACL shapes graph; SHACL does not require an explicit `sh:ShapesGraph` triple. All named node shapes, property shapes and SPARQL constraints are additionally typed `owl:NamedIndividual`, so ValPub's current element-metadata rules actually check their publication descriptions. Each has a name, description, defining ontology, provenance and example pointer.
 
 A ValPub metadata pass and a SHACL-SHACL syntax pass establish different things. Neither certifies the Skill's semantic quality, full package conformance, procedural adherence or official profile adoption.

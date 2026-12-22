@@ -1,4 +1,4 @@
-# SkillPub RDF publication validator — 0.1.0-draft, 2026-12-07.
+# SkillPub RDF publication validator — 0.1.0-draft, modified 2026-12-22.
 # Temporary example.org identifiers; no registered profile IRI or adoption claim.
 # CC BY 4.0. See LICENSE and tests/README.md.
 # Rules are referenced through schema:citation, not encoded in shape names.
@@ -34,7 +34,8 @@ v:EncodingAboutSkill
     sh:severity sh:Violation ;
     sh:sparql v:EncodingBacklink ;
     sh:targetClass skillpub:Skill ;
-    schema:citation "specification.html#2.2.01"^^xsd:anyURI ;
+    schema:citation "specification.html#2.2.01"^^xsd:anyURI,
+        "specification.html#2.2.04"^^xsd:anyURI ;
     schema:name "Encoding about its Skill"@en ;
 .
 
@@ -54,7 +55,8 @@ v:MarkdownEntryPoint
     sh:qualifiedValueShape v:MarkdownEncoding ;
     sh:severity sh:Violation ;
     sh:targetClass skillpub:Skill ;
-    schema:citation "specification.html#2.2.02"^^xsd:anyURI ;
+    schema:citation "specification.html#2.2.02"^^xsd:anyURI,
+        "specification.html#2.2.04"^^xsd:anyURI ;
     schema:name "Markdown instruction entry point"@en ;
 .
 
@@ -267,7 +269,8 @@ v:SkillIdentity
     sh:nodeKind sh:IRI ;
     sh:severity sh:Violation ;
     sh:targetClass skillpub:Skill ;
-    schema:citation "specification.html#2.1.01"^^xsd:anyURI ;
+    schema:citation "specification.html#2.1.01"^^xsd:anyURI,
+        "specification.html#2.2.04"^^xsd:anyURI ;
     schema:name "Skill identity"@en ;
 .
 
@@ -1362,7 +1365,7 @@ skillpub:validator
     a owl:Ontology ;
     owl:versionIRI v:0.1.0-draft ;
     owl:versionInfo "0.1.0-draft: initial validator issued for local review on 7 December 2026." ;
-    skos:historyNote "Drafted from the local SkillPub specification for Les Kneebone, with assistance from OpenAI Codex."@en ;
+    skos:historyNote "Drafted from the local SkillPub specification for Les Kneebone, with assistance from OpenAI Codex. Updated on 22 December 2026 to reference mandatory metadata discovery (2.2.04) from the existing identity and encoding constraints. File existence and Markdown-link checks remain in the separate package checker."@en ;
     skos:scopeNote "This shapes graph validates RDF metadata only. Relative citation URL literals are interpreted relative to this validator file by documentation tools; RDF parsers do not resolve literal strings. All Skill targets and their linked descriptions must be supplied in the data graph. No profile adoption is asserted."@en ;
     prov:qualifiedAttribution
         [
@@ -1383,7 +1386,7 @@ skillpub:validator
     schema:creator <https://orcid.org/0000-0001-5640-3202> ;
     schema:dateCreated "2026-12-07"^^xsd:date ;
     schema:dateIssued "2026-12-07"^^xsd:date ;
-    schema:dateModified "2026-12-07"^^xsd:date ;
+    schema:dateModified "2026-12-22"^^xsd:date ;
     schema:description "SHACL Core and SPARQL constraints for RDF-checkable SkillPub publication requirements. Package, network, editorial and governance checks are separate."@en ;
     schema:license <https://creativecommons.org/licenses/by/4.0/> ;
     schema:name "SkillPub RDF publication validator"@en ;

@@ -233,7 +233,7 @@ th { background: #f6f1e9; }
 <dl>
 <dt>Title</dt><dd>SkillPub publication specification — initial draft</dd>
 <dt>Created</dt><dd><time datetime="2026-12-06">6 December 2026</time></dd>
-<dt>Modified</dt><dd><time datetime="2026-12-07">7 December 2026</time></dd>
+<dt>Modified</dt><dd><time datetime="2026-12-22">22 December 2026</time></dd>
 <dt>Document version</dt><dd>0.1.0-draft; not a release or compatibility guarantee</dd>
 <dt>Author</dt><dd><a href="https://orcid.org/0000-0001-5640-3202">Les Kneebone</a>; drafted with assistance from OpenAI Codex</dd>
 <dt>Repository</dt><dd><a href="https://github.com/leskneebone/SkillPub">leskneebone/SkillPub</a></dd>
@@ -318,9 +318,9 @@ th { background: #f6f1e9; }
 <p class="req" id="2.2.03"><a class="frag" href="#2.2.03" aria-label="Link to requirement 2.2.03">§</a> <strong>2.2.03 — Agent Skills format.</strong> The <code>SKILL.md</code> entry point <em>SHALL</em> follow the <a href="https://agentskills.io/specification">Agent Skills format</a>, with YAML frontmatter containing valid <code>name</code> and <code>description</code> fields followed by Markdown instructions. The frontmatter <code>name</code> <em>SHALL</em> match the containing package directory name.</p>
 <p class="check"><strong>Assessment: Files.</strong> Parse Markdown/YAML and check the selected Agent Skills specification; not a graph-only SHACL check.</p>
 <p class="note">The external format is a dependency, not a claim that its maintainers endorse SkillPub. Record the format version or retrieved revision when validating a release.</p>
-<p class="req" id="2.2.04"><a class="frag" href="#2.2.04" aria-label="Link to requirement 2.2.04">§</a> <strong>2.2.04 — Metadata discovery.</strong> A Skill package <em>SHOULD</em> provide its RDF description as <code>metadata.ttl</code>, and the entry point <em>SHOULD</em> link to that description. An Agent Skills frontmatter <code>metadata.semantic-metadata</code> string <em>MAY</em> provide the relative location.</p>
-<p class="check"><strong>Assessment: Files + RDF.</strong> Check discovery links and Turtle syntax; compare the discovered Skill IRI with the entry point’s semantic description.</p>
-<p class="note">The metadata.semantic-metadata key follows the reviewed example. No new standard frontmatter field is claimed.</p>
+<p class="req" id="2.2.04"><a class="frag" href="#2.2.04" aria-label="Link to requirement 2.2.04">§</a> <strong>2.2.04 — Metadata discovery.</strong> A Skill package <em>SHALL</em> include its RDF description in a file named <code>metadata.ttl</code>. That description <em>SHALL</em> identify the Skill using the IRI required by <a href="#2.1.01">2.1.01</a> and link it to its <code>SKILL.md</code> encoding. The <code>SKILL.md</code> entry point <em>SHALL</em> link to <code>metadata.ttl</code>. An Agent Skills frontmatter <code>metadata.semantic-metadata</code> string <em>MAY</em> additionally provide its relative location.</p>
+<p class="check"><strong>Assessment: Files + RDF.</strong> Check for the required metadata.ttl file, Turtle syntax and a link from SKILL.md; validate the Skill IRI and encoding links. Compare any Skill IRI supplied in the entry point with the RDF identity. The optional frontmatter discovery string does not replace the required link.</p>
+<p class="note">The metadata.semantic-metadata key follows the reviewed example. No new standard frontmatter field is claimed. The metadata records the Skill IRI; maintaining that IRI over time is a publication responsibility. The Skill and its Markdown encoding are distinct resources.</p>
 <p class="req" id="2.2.05"><a class="frag" href="#2.2.05" aria-label="Link to requirement 2.2.05">§</a> <strong>2.2.05 — Supporting resources.</strong> A Skill package <em>MAY</em> include scripts, references, assets, examples and tests. References to package-local files made by its instructions <em>SHALL</em> resolve within the published package.</p>
 <p class="check"><strong>Assessment: Files.</strong> Optional supporting files; inspect referenced paths and their existence.</p>
 <p class="note">Tests within a Skill package assess that particular Skill. SkillPub publication validation and assessment of an actual execution are separate concerns.</p>
@@ -356,7 +356,7 @@ th { background: #f6f1e9; }
 </section>
 <section id="validation">
 <h2>3. Validation development</h2>
-<p>This section is informative. The draft <a href="validator.ttl">validator.ttl</a> implements the RDF-checkable requirements using SHACL Core and SHACL-SPARQL. See <a href="tests/README.md">validation instructions, tests and coverage limits</a>. It does not establish full package conformance.</p>
+<p>This section is informative. The draft <a href="validator.ttl">validator.ttl</a> implements the RDF-checkable requirements using SHACL Core and SHACL-SPARQL. See <a href="tests/README.md">validation instructions, tests and coverage limits</a>. The separate <a href="tests/check_package.py">metadata-discovery checker</a> assesses the file and link portions of 2.2.04. Together these checks still do not establish full package conformance.</p>
 <ul>
 <li>Shapes <em>SHOULD</em> reference the applicable numbered specification requirements in structured metadata, for example using <code>schema:citation</code> with a document or passage URL expressed as an <code>xsd:anyURI</code> literal. Shape IRIs, names and messages <em>MAY</em> also include requirement identifiers; no naming pattern is prescribed here. Separate citations allow requirement references to be maintained without requiring a change to a shape’s identifier or name. Keep graph constraints separate from file-system, network and editorial checks.</li>
 <li>Test both valid and invalid examples for required fields, optional-field value restrictions, multiple languages, external URL literals, software attribution and empty target selection.</li>
