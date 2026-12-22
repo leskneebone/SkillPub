@@ -1,0 +1,70 @@
+@prefix skillpub: <https://example.org/skillpub/> .
+@prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Temporary design identifiers. No registration, endorsement, catalogue
+# inclusion or formal relationship between publication profiles is asserted.
+<https://example.org/skillpub/resources/care-skill/care-ethics>
+    a skillpub:Skill, schema:HowTo, prov:Plan ;
+    schema:name "CARE Ethics operation assessment"@en ;
+    schema:description "Assess ethical risks of a specified Indigenous data operation, including community-defined harms, fairness, downstream reuse and conditions needing Indigenous review."@en ;
+    schema:dateCreated "2026-12-22"^^xsd:date ;
+    schema:dateModified "2026-12-22"^^xsd:date ;
+    schema:creator <https://orcid.org/0000-0001-5640-3202> ;
+    schema:publisher <https://orcid.org/0000-0001-5640-3202> ;
+    schema:contributor <https://example.org/skillpub/resources/care-skill/#codex> ;
+    schema:version "0.1.0-draft" ;
+    schema:creativeWorkStatus "Draft; Indigenous governance review pending"@en ;
+    schema:inLanguage "en-AU" ;
+    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:codeRepository "https://github.com/leskneebone/SkillPub"^^xsd:anyURI ;
+    schema:about <https://data.idnau.org/pid/vocab/care/E>,
+        <https://data.idnau.org/pid/vocab/care/E1>,
+        <https://data.idnau.org/pid/vocab/care/E2>,
+        <https://data.idnau.org/pid/vocab/care/E3> ;
+    schema:isPartOf <https://example.org/skillpub/resources/care-skill/> ;
+    schema:encoding <https://example.org/skillpub/resources/care-skill/care-ethics/SKILL.md> ;
+    schema:citation "https://www.gida-global.org/careprinciples"^^xsd:anyURI,
+        "https://doi.org/10.5334/dsj-2020-043"^^xsd:anyURI,
+        "https://doi.org/10.5281/zenodo.11135962"^^xsd:anyURI ;
+    skos:historyNote "Initial draft for assessing one specified Indigenous data operation. The workflow is an interpretation for review, not an authoritative statement of community protocols or GIDA endorsement."@en,
+        "Extended on 2026-12-22 following review of the HASS and Indigenous RDC governance framework, adding operation-specific metadata, capability, access and follow-up checks while retaining the four principle-level packages."@en ;
+    prov:wasInfluencedBy <https://example.org/skillpub/resources/care-skill/#framework-incorporation-01> ;
+    prov:wasGeneratedBy <https://example.org/skillpub/resources/care-skill/#drafting-01> .
+
+<https://example.org/skillpub/resources/care-skill/care-ethics/SKILL.md>
+    a schema:MediaObject ;
+    schema:about <https://example.org/skillpub/resources/care-skill/care-ethics> ;
+    schema:encodingFormat <https://www.iana.org/assignments/media-types/text/markdown> ;
+    # A local package path, resolved relative to this metadata document.
+    schema:contentUrl "SKILL.md"^^xsd:anyURI .
+
+<https://orcid.org/0000-0001-5640-3202>
+    a schema:Person ; schema:name "Les Kneebone" .
+
+<https://example.org/skillpub/resources/care-skill/#codex>
+    a schema:SoftwareApplication, prov:SoftwareAgent ;
+    schema:name "OpenAI Codex" .
+
+# Creation of these instructions, not an invocation assessing Indigenous data.
+# Day-level evidence only; no exact activity times or runtime details invented.
+<https://example.org/skillpub/resources/care-skill/#drafting-01>
+    a prov:Activity ;
+    schema:name "Initial CARE operation-assessment Skills drafting"@en ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:wasAssociatedWith <https://example.org/skillpub/resources/care-skill/#codex> ;
+    prov:used <https://www.gida-global.org/careprinciples>,
+        <https://doi.org/10.5334/dsj-2020-043> ;
+    schema:description "Codex drafted the instructions and RDF in response to Les Kneebone's request for four principle-level Skills. This record does not reuse the model or desktop details from the earlier ontology-drafting activity; exact runtime model, configuration and application build were not independently captured for this contribution."@en .
+
+# A separate development contribution; this is not a data-operation assessment.
+<https://example.org/skillpub/resources/care-skill/#framework-incorporation-01>
+    a prov:Activity ;
+    schema:name "Incorporate Indigenous data governance framework guidance"@en ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:wasAssociatedWith <https://example.org/skillpub/resources/care-skill/#codex> ;
+    prov:used <https://doi.org/10.5281/zenodo.11135962> ;
+    schema:description "Codex incorporated selected framework guidance into the four CARE Skill drafts at Les Kneebone's request. Exact runtime model, configuration and application build were not independently captured for this contribution."@en .

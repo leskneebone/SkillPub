@@ -1,0 +1,71 @@
+@prefix schema: <https://schema.org/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Collection metadata, not a fifth Skill. This graph alone has no Skill target;
+# validate member metadata individually or merge it with this graph.
+<https://example.org/skillpub/resources/care-skill/>
+    a schema:Collection ;
+    schema:name "CARE operation-assessment Skills"@en ;
+    schema:description "Four draft principle-level Skills for assessing a specified Indigenous data operation."@en ;
+    schema:creator <https://orcid.org/0000-0001-5640-3202> ;
+    schema:publisher <https://orcid.org/0000-0001-5640-3202> ;
+    schema:creativeWorkStatus "Draft; Indigenous governance review pending"@en ;
+    schema:dateCreated "2026-12-22"^^xsd:date ;
+    schema:dateModified "2026-12-22"^^xsd:date ;
+    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:codeRepository "https://github.com/leskneebone/SkillPub"^^xsd:anyURI ;
+    schema:citation "https://idn-au.github.io/idn-catalogue-profile/resources/specification.html#ai"^^xsd:anyURI,
+        "https://doi.org/10.5281/zenodo.11135962"^^xsd:anyURI ;
+    schema:hasPart <https://example.org/skillpub/resources/care-skill/care-collective-benefit>,
+        <https://example.org/skillpub/resources/care-skill/care-authority-to-control>,
+        <https://example.org/skillpub/resources/care-skill/care-responsibility>,
+        <https://example.org/skillpub/resources/care-skill/care-ethics> .
+
+<https://orcid.org/0000-0001-5640-3202>
+    a schema:Person ; schema:name "Les Kneebone" .
+
+# Candidate descriptors only: not asserted as resources of the live profile.
+# The existing PROF guidance role is sufficient; no custom role is coined.
+# If adopted, the profile maintainers could publish:
+# <https://data.idnau.org/pid/cp> prof:hasResource
+#     <https://example.org/skillpub/resources/care-skill/#idn-cp-c>, <https://example.org/skillpub/resources/care-skill/#idn-cp-a>,
+#     <https://example.org/skillpub/resources/care-skill/#idn-cp-r>, <https://example.org/skillpub/resources/care-skill/#idn-cp-e> .
+
+<https://example.org/skillpub/resources/care-skill/#idn-cp-c>
+    a prof:ResourceDescriptor ;
+    schema:name "Proposed IDN-CP CARE Collective Benefit guidance"@en ;
+    schema:creativeWorkStatus "Proposal; not adopted"@en ;
+    schema:about <https://example.org/skillpub/resources/care-skill/care-collective-benefit> ;
+    prof:hasRole role:guidance ;
+    prof:hasArtifact <https://example.org/skillpub/resources/care-skill/care-collective-benefit/SKILL.md> ;
+    dcterms:format <https://www.iana.org/assignments/media-types/text/markdown> .
+
+<https://example.org/skillpub/resources/care-skill/#idn-cp-a>
+    a prof:ResourceDescriptor ;
+    schema:name "Proposed IDN-CP CARE Authority to Control guidance"@en ;
+    schema:creativeWorkStatus "Proposal; not adopted"@en ;
+    schema:about <https://example.org/skillpub/resources/care-skill/care-authority-to-control> ;
+    prof:hasRole role:guidance ;
+    prof:hasArtifact <https://example.org/skillpub/resources/care-skill/care-authority-to-control/SKILL.md> ;
+    dcterms:format <https://www.iana.org/assignments/media-types/text/markdown> .
+
+<https://example.org/skillpub/resources/care-skill/#idn-cp-r>
+    a prof:ResourceDescriptor ;
+    schema:name "Proposed IDN-CP CARE Responsibility guidance"@en ;
+    schema:creativeWorkStatus "Proposal; not adopted"@en ;
+    schema:about <https://example.org/skillpub/resources/care-skill/care-responsibility> ;
+    prof:hasRole role:guidance ;
+    prof:hasArtifact <https://example.org/skillpub/resources/care-skill/care-responsibility/SKILL.md> ;
+    dcterms:format <https://www.iana.org/assignments/media-types/text/markdown> .
+
+<https://example.org/skillpub/resources/care-skill/#idn-cp-e>
+    a prof:ResourceDescriptor ;
+    schema:name "Proposed IDN-CP CARE Ethics guidance"@en ;
+    schema:creativeWorkStatus "Proposal; not adopted"@en ;
+    schema:about <https://example.org/skillpub/resources/care-skill/care-ethics> ;
+    prof:hasRole role:guidance ;
+    prof:hasArtifact <https://example.org/skillpub/resources/care-skill/care-ethics/SKILL.md> ;
+    dcterms:format <https://www.iana.org/assignments/media-types/text/markdown> .

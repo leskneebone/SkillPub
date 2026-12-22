@@ -1,0 +1,55 @@
+---
+name: care-authority-to-control
+description: Assess Indigenous authority and operation-specific permissions before a proposed Indigenous data operation, identifying the decision-makers, scope, restrictions and unresolved authority claims.
+license: CC-BY-4.0
+metadata:
+  version: "0.1.0-draft"
+  skill-iri: "https://example.org/skillpub/resources/care-skill/care-authority-to-control"
+  semantic-metadata: "metadata.ttl"
+---
+
+# CARE: Authority to Control — assess a data operation
+
+Draft operational interpretation for review with Indigenous governance practitioners and relevant Indigenous rights holders. This Skill supports a person, organisation or software agent preparing a decision; it has not been endorsed by GIDA or IDN. It does not establish permission to perform the proposed operation.
+
+## Establish the operation boundary
+
+Obtain an operation identifier and a description of the proposed action: purpose, data and revision, affected Indigenous Peoples, requester, intended recipients, tools/services, storage, outputs and proposed reuse. Record missing details as questions. Do not substitute a broad assessment of the organisation or dataset for this operation.
+
+Use only evidence you are permitted to inspect. Begin with supplied metadata, agreements and protocols; do not upload restricted data or evidence to a model, external service or public log to conduct this assessment. If authority to access further evidence is unclear, pause that access and seek direction through the nominated governance process. A restricted evidence reference or an authorised attestation may suffice; do not demand publication of the underlying material.
+
+Record applicable community-specific instructions and who authorised them. If instructions conflict, identify the conflict and refer it to the appropriate decision-makers. Public availability, an open licence, a favourable CARE score or a custodian's request does not establish Indigenous permission. Evidence of refusal or an unresolved permission boundary requires a hold recommendation for the affected operation; an expected benefit cannot override it.
+
+## Assess authority to control
+
+1. **A1 — Rights and interests.** Identify the Indigenous rights holders and the governance process by which authority is established. Separate the data custodian, legal owner, individual participant and collective decision-maker. Locate evidence of consent and permissions for this particular purpose, data, recipients, tools and outputs. Identify the applicable data-sharing or partnership agreement, its parties, scope and review arrangements; distinguish an agreement covering this operation from one covering a different purpose. An existing agreement may suffice. Do not resolve competing authority claims yourself or assume one representative speaks for all affected groups.
+2. **A2 — Data for governance.** Check whether the operation preserves the relevant Indigenous Peoples' ability to obtain, understand and use their data for their own governance. Record agreed access, correction and return arrangements and who can exercise them. Check whether those arrangements are usable by the intended Indigenous recipients, including the proposed formats, access route, tools and support. Record available evidence of a practical check or a test still needed; do not attempt access without permission.
+3. **A3 — Governance of data.** Trace applicable community protocols and decision rights through access, transformation, storage, disclosure and downstream use. Inspect available metadata and provenance for custodianship, community permissions, cultural protocols and community-generated descriptions. Compare these statements with the applicable permissions and the proposed operation; record absent, inconsistent or out-of-date statements without treating metadata alone as proof of authority. For metadata changes, show the existing and proposed descriptions and establish who is authorised to author, review and correct them. For an AI-assisted operation, check whether the permission actually covers transmission to the proposed provider, retention and model training. Record review, refusal, withdrawal and incident arrangements, including practical limits once outputs have been disclosed. Labels and notices are evidence to interpret, not automatic grants of permission.
+
+Include in the result: An authority-and-permissions record distinguishing verified grants, explicit refusals, expired or out-of-scope grants, contested claims and unknowns; the precise permitted operation boundary.
+
+## Return an assessment for decision
+
+For each of the three checks, record: finding; evidence reference and date/version; whose position it represents; uncertainty or conflicting evidence; required action; and the party able to resolve it. Distinguish observed facts, attributed statements and your inference. For a claim of non-applicability, record the reason and seek confirmation from the appropriate authority; do not silently omit the check.
+
+Use one assessment status: **insufficient evidence**, **changes required**, **hold — refusal or unresolved permission**, or **ready for authorised review**. Explain the status, outstanding conditions and who must decide next. These are draft workflow labels, not CARE certification or a grant of consent. Do not average away an unresolved issue or generate an approval on behalf of Indigenous rights holders. Report this principle's scope explicitly: a favourable finding here does not settle the other three CARE principles.
+
+Give the assessment/run a distinct identifier. Record its date (and exact times when known), the operation and data revision, the Skill IRI and exact revision used (commit or content digest), evidence versions, responsible human/organisation and contributing software agent. For software assistance, record the application, model and configuration when known, their evidence source and the period of use; mark unknowns without inventing values. Keep the assessment run's provenance distinct from Skill creation provenance and from any later data operation.
+
+Where RDF is used, model the assessment as a `prov:Entity` generated by a `prov:Activity`; associate the run with its agents and use a `prov:Association` with `prov:hadPlan` linking to this Skill. Record the exact instruction revision with `prov:used`. Link the assessment to the operation it assesses with `schema:about`, keeping the assessment and proposed operation distinct. Restrict the provenance record as needed and expose only an authorised summary.
+
+Return the assessment and a proposed next action. Do not carry out the underlying data operation, contact other parties or edit/publish catalogue records merely because this Skill was invoked. Reassess if the purpose, data, recipients, tools, permissions or output/reuse arrangements change.
+
+## Follow-up and review
+
+Include an operation-specific follow-up plan for this principle: the agreed review date or trigger, accountable person or body, culturally appropriate route for community feedback, and who can recommend, authorise and implement corrective action. Identify the applicable agreement and its review arrangements; an existing agreement can cover this operation. Record missing arrangements as unresolved conditions rather than inventing a new governance body or agreement.
+
+Where relevant, specify how concerns about representation, permission or harm can lead to correction, withdrawal or reclassification. Record practical limits on those actions and refer contested decisions to the established Indigenous governance process. If the operation later proceeds, link subsequent feedback, decisions and implemented responses to the operation and assessment records; do not claim that scheduling a review means it occurred. Distinguish actions promised, actions completed, outcomes evidenced and challenges still unresolved. This assessment does not authorise ongoing monitoring, contact or changes to data.
+
+## Sources and scope
+
+Use [GIDA's CARE Principles](https://www.gida-global.org/careprinciples) and [Carroll et al. (2020)](https://doi.org/10.5334/dsj-2020-043) to interpret this principle, alongside authorised local protocols. The three checks map to [A1](https://data.idnau.org/pid/vocab/care/A1), [A2](https://data.idnau.org/pid/vocab/care/A2) and [A3](https://data.idnau.org/pid/vocab/care/A3) in IDN's CARE vocabulary. The procedure and workflow labels are SkillPub draft proposals, not quotations or additional rules issued by GIDA.
+
+The [Framework for the Governance of Indigenous Data: HASS and Indigenous Research Data Commons](https://doi.org/10.5281/zenodo.11135962) (Langton, McLellan, Fewster and Smith, 2026, Version 1) provides additional guidance: Guidelines 1–4 (pp. 28–32) for metadata, agreements, reciprocal access and capabilities, and implementation and accountability provisions (pp. 34–36) for review and follow-up. These instructions translate selected guidance into operation-specific assessment questions; they do not reproduce the framework's implementation-maturity scoring or make it a permission test. The framework has its own CC BY-NC-SA 4.0 licence and exclusions for third-party material and ICIP.
+
+The original Skill instructions are CC BY 4.0, credited to Les Kneebone with OpenAI Codex drafting assistance. Source materials retain their own attribution and licences. See [metadata.ttl](metadata.ttl) for publication metadata and creation provenance.
