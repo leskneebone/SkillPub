@@ -18,7 +18,7 @@
     schema:contributor <https://example.org/skillpub/resources/care-skill/#codex> ;
     schema:version "0.1.0-draft" ;
     schema:creativeWorkStatus "Draft; Indigenous governance review pending"@en ;
-    schema:inLanguage "en-AU" ;
+    schema:inLanguage "en" ;
     schema:license <https://creativecommons.org/licenses/by/4.0/> ;
     schema:codeRepository "https://github.com/leskneebone/SkillPub"^^xsd:anyURI ;
     schema:about <https://data.idnau.org/pid/vocab/care/C>,
