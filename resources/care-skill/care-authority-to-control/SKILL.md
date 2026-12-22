@@ -32,7 +32,16 @@ Include in the result: An authority-and-permissions record distinguishing verifi
 
 For each of the three checks, record: finding; evidence reference and date/version; whose position it represents; uncertainty or conflicting evidence; required action; and the party able to resolve it. Distinguish observed facts, attributed statements and your inference. For a claim of non-applicability, record the reason and seek confirmation from the appropriate authority; do not silently omit the check.
 
-Use one assessment status: **insufficient evidence**, **changes required**, **hold — refusal or unresolved permission**, or **ready for authorised review**. Explain the status, outstanding conditions and who must decide next. These are draft workflow labels, not CARE certification or a grant of consent. Do not average away an unresolved issue or generate an approval on behalf of Indigenous rights holders. Report this principle's scope explicitly: a favourable finding here does not settle the other three CARE principles.
+Choose one status for this principle. Use the first applicable status below and record every outstanding issue, including evidence gaps alongside any required changes.
+
+1. **hold — refusal or unresolved permission**. If permission has been refused or its scope remains unclear, identify the affected action and refer it to the appropriate Indigenous decision-makers.
+2. **changes required**. The evidence demonstrates a specific problem with the proposed operation or its arrangements. Cite the evidence, explain what must change and identify who can make and verify the correction.
+3. **insufficient evidence**. A material question prevents a finding, and further evidence could show that the current arrangements are adequate. State what is unknown, what would resolve it and who can confirm it. Missing documentation alone does not establish a failure.
+4. **ready for authorised review**. The evidence supports a finding on this principle. Explain why any remaining follow-up does not affect that finding.
+
+For A2, if the evidence leaves open whether the agreed correction route works for community users, seek evidence of access. If a test confirms that the only route requires staff credentials that those users cannot obtain, the route needs to change.
+
+Identify who decides next. These draft statuses apply only to this principle. They confer neither CARE certification nor consent. Never issue approval on behalf of Indigenous rights holders.
 
 Give the assessment/run a distinct identifier. Record its date (and exact times when known), the operation and data revision, the Skill IRI and exact revision used (commit or content digest), evidence versions, responsible human/organisation and contributing software agent. For software assistance, record the application, model and configuration when known, their evidence source and the period of use; mark unknowns without inventing values. Keep the assessment run's provenance distinct from Skill creation provenance and from any later data operation.
 

@@ -1,0 +1,176 @@
+@prefix cat: <https://example.org/skillpub/examples/care-cat-03/> .
+@prefix skill: <https://example.org/skillpub/resources/care-skill/> .
+@prefix care: <https://data.idnau.org/pid/vocab/care/> .
+@prefix fileA: <https://raw.githubusercontent.com/leskneebone/SkillPub/b11d3f79e525bfb5d3735681da9d50ad9f3136b9/resources/care-skill/care-authority-to-control/> .
+@prefix fileC: <https://raw.githubusercontent.com/leskneebone/SkillPub/b11d3f79e525bfb5d3735681da9d50ad9f3136b9/resources/care-skill/care-collective-benefit/> .
+@prefix fileR: <https://raw.githubusercontent.com/leskneebone/SkillPub/b11d3f79e525bfb5d3735681da9d50ad9f3136b9/resources/care-skill/care-responsibility/> .
+@prefix fileE: <https://raw.githubusercontent.com/leskneebone/SkillPub/b11d3f79e525bfb5d3735681da9d50ad9f3136b9/resources/care-skill/care-ethics/> .
+@prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The proposal and evidence are fictional. The review is an actual assessment
+# of that scenario. Identifiers under example.org are local design identifiers.
+
+cat:publication-r2
+    a prov:Entity, schema:CreativeWork ;
+    schema:identifier "CARE-CAT-publication-r2" ;
+    schema:name "Proposal to publish public metadata for the fictional Community X oral-history collection"@en ;
+    schema:version "2" ;
+    dcterms:references cat:D5 .
+
+cat:original
+    a prov:Entity, schema:Report ;
+    schema:identifier "CARE-CAT-03" ;
+    schema:about cat:publication-r2 ;
+    schema:description "Earlier conversational assessment used for comparison. Its exact model and reasoning effort were not recorded."@en .
+
+cat:review-01
+    a prov:Entity, schema:Report ;
+    schema:identifier "CARE-CAT-03-review-01" ;
+    schema:name "CARE-CAT-03 fresh assessment"@en ;
+    schema:about cat:publication-r2 ;
+    schema:dateCreated "2026-12-22"^^xsd:date ;
+    schema:url "README.md"^^xsd:anyURI ;
+    dcterms:references cat:original ;
+    schema:hasPart cat:result-A, cat:result-C, cat:result-R, cat:result-E ;
+    schema:description "Defer publication pending review of community benefit, practical access, responsibilities and remaining risks. No publication was performed."@en ;
+    prov:wasGeneratedBy cat:run-01 ;
+    prov:wasAttributedTo cat:codex .
+
+# One review using four plans. These associations apply only to this run.
+cat:run-01
+    a prov:Activity ;
+    schema:identifier "CARE-CAT-03-review-01-run" ;
+    schema:name "Reassess the synthetic catalogue proposal against the four CARE Skills"@en ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    schema:description "Local date in Australia/Melbourne. Exact start and end times and client build are unknown. The prior assessment was visible for comparison."@en ;
+    prov:wasAssociatedWith cat:codex, <https://orcid.org/0000-0001-5640-3202> ;
+    prov:qualifiedAssociation
+        [ a prov:Association ; prov:agent <https://orcid.org/0000-0001-5640-3202> ; prov:hadRole cat:requester ],
+        [ a prov:Association ; prov:agent cat:codex ; prov:hadPlan cat:plan-A ],
+        [ a prov:Association ; prov:agent cat:codex ; prov:hadPlan cat:plan-C ],
+        [ a prov:Association ; prov:agent cat:codex ; prov:hadPlan cat:plan-R ],
+        [ a prov:Association ; prov:agent cat:codex ; prov:hadPlan cat:plan-E ] ;
+    prov:used cat:publication-r2, cat:original, cat:evidence,
+        cat:D1, cat:D2, cat:D3, cat:D4, cat:D5, cat:D6, cat:D7, cat:D8,
+        cat:model, cat:effort,
+        fileA:SKILL.md,
+        fileC:SKILL.md,
+        fileR:SKILL.md,
+        fileE:SKILL.md ;
+    prov:qualifiedUsage
+        [ a prov:Usage ; prov:entity cat:model ; prov:hadRole cat:language-model ;
+          dcterms:date "2026-12-22"^^xsd:date ],
+        [ a prov:Usage ; prov:entity cat:effort ; prov:hadRole cat:configuration ;
+          dcterms:date "2026-12-22"^^xsd:date ] .
+
+<https://orcid.org/0000-0001-5640-3202> a prov:Person, schema:Person ; schema:name "Les Kneebone" .
+cat:requester a prov:Role ; schema:name "Requested the synthetic review"@en .
+cat:codex a prov:SoftwareAgent, schema:SoftwareApplication ; schema:name "OpenAI Codex" .
+cat:language-model a prov:Role ; schema:name "Language model"@en .
+cat:configuration a prov:Role ; schema:name "Run configuration"@en .
+
+cat:model a prov:Entity ;
+    schema:name "GPT-6.3 Astra" ;
+    schema:identifier "gpt-6.3-astra" ;
+    dcterms:source cat:runtime-report, cat:user-report .
+
+cat:effort a prov:Entity, schema:PropertyValue ;
+    schema:name "Reasoning effort"@en ;
+    schema:propertyID "reasoning-effort" ;
+    schema:value "Extra High" ;
+    dcterms:source cat:user-report .
+
+cat:runtime-report a prov:Entity ;
+    schema:description "Model identifier available for this review session."@en .
+
+cat:user-report a prov:Entity ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0001-5640-3202> ;
+    schema:description "The requester reported switching to Astra with Extra High reasoning for this review."@en .
+
+# D1–D8 refer to the inputs as presented in the conversation.
+cat:evidence a prov:Collection, schema:CreativeWork ;
+    schema:name "CARE-CAT-03 synthetic evidence snapshot"@en ;
+    schema:url "evidence.md"^^xsd:anyURI ;
+    schema:description "Scenario inputs without individual issue dates. Revision 2 applies to D1. D2 through D8 have no separate version labels."@en ;
+    prov:hadMember cat:D1, cat:D2, cat:D3, cat:D4, cat:D5, cat:D6, cat:D7, cat:D8 .
+
+cat:D1 a prov:Entity ; schema:name "Revised description"@en ; schema:version "2" .
+cat:D2 a prov:Entity ; schema:name "Curator's discovery request"@en .
+cat:D3 a prov:Entity ; schema:name "Initial publication plan"@en .
+cat:D4 a prov:Entity ; schema:name "Stipulated Community X decision for revision 2"@en .
+cat:D5 a prov:Entity ; schema:name "Exact proposed public payload"@en .
+cat:D6 a prov:Entity ; schema:name "Publisher workflow and reported test"@en .
+cat:D7 a prov:Entity ; schema:name "Publisher reuse statement"@en .
+cat:D8 a prov:Entity ; schema:name "Publisher maintenance procedure and review proposal"@en .
+
+cat:plan-A a prov:Plan ;
+    prov:specializationOf skill:care-authority-to-control ;
+    schema:version "b11d3f79e525bfb5d3735681da9d50ad9f3136b9" ;
+    schema:encoding fileA:SKILL.md .
+
+fileA:SKILL.md a prov:Entity, schema:MediaObject ;
+    schema:about cat:plan-A ;
+    schema:encodingFormat "text/markdown" .
+
+cat:result-A a prov:Entity, schema:CreativeWork ;
+    schema:name "Authority to Control"@en ;
+    schema:about cat:publication-r2, care:A ;
+    prov:value "ready for authorised review"@en ;
+    schema:description "The authorisation covers D5. Establish how intended readers reach the correction channel."@en ;
+    prov:wasGeneratedBy cat:run-01 ;
+    prov:wasDerivedFrom cat:D1, cat:D2, cat:D3, cat:D4, cat:D5, cat:D6, cat:D7, cat:D8 .
+
+cat:plan-C a prov:Plan ;
+    prov:specializationOf skill:care-collective-benefit ;
+    schema:version "b11d3f79e525bfb5d3735681da9d50ad9f3136b9" ;
+    schema:encoding fileC:SKILL.md .
+
+fileC:SKILL.md a prov:Entity, schema:MediaObject ;
+    schema:about cat:plan-C ;
+    schema:encodingFormat "text/markdown" .
+
+cat:result-C a prov:Entity, schema:CreativeWork ;
+    schema:name "Collective Benefit"@en ;
+    schema:about cat:publication-r2, care:C ;
+    prov:value "insufficient evidence"@en ;
+    schema:description "Community-defined benefit, practical use and distribution of work remain open."@en ;
+    prov:wasGeneratedBy cat:run-01 ;
+    prov:wasDerivedFrom cat:D2, cat:D3, cat:D4, cat:D6, cat:D8 .
+
+cat:plan-R a prov:Plan ;
+    prov:specializationOf skill:care-responsibility ;
+    schema:version "b11d3f79e525bfb5d3735681da9d50ad9f3136b9" ;
+    schema:encoding fileR:SKILL.md .
+
+fileR:SKILL.md a prov:Entity, schema:MediaObject ;
+    schema:about cat:plan-R ;
+    schema:encodingFormat "text/markdown" .
+
+cat:result-R a prov:Entity, schema:CreativeWork ;
+    schema:name "Responsibility"@en ;
+    schema:about cat:publication-r2, care:R ;
+    prov:value "insufficient evidence"@en ;
+    schema:description "Participation, protocol expertise and resources for community work remain unverified. No specific change is yet established."@en ;
+    prov:wasGeneratedBy cat:run-01 ;
+    prov:wasDerivedFrom cat:D4, cat:D6, cat:D8 .
+
+cat:plan-E a prov:Plan ;
+    prov:specializationOf skill:care-ethics ;
+    schema:version "b11d3f79e525bfb5d3735681da9d50ad9f3136b9" ;
+    schema:encoding fileE:SKILL.md .
+
+fileE:SKILL.md a prov:Entity, schema:MediaObject ;
+    schema:about cat:plan-E ;
+    schema:encodingFormat "text/markdown" .
+
+cat:result-E a prov:Entity, schema:CreativeWork ;
+    schema:name "Ethics"@en ;
+    schema:about cat:publication-r2, care:E ;
+    prov:value "insufficient evidence"@en ;
+    schema:description "Community perspectives on remaining disclosure risks and the remedy process are missing."@en ;
+    prov:wasGeneratedBy cat:run-01 ;
+    prov:wasDerivedFrom cat:D4, cat:D5, cat:D6, cat:D7, cat:D8 .
