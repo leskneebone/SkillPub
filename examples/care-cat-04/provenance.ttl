@@ -1,0 +1,271 @@
+@prefix cat: <https://example.org/skillpub/examples/care-cat-04/> .
+@prefix prev: <https://example.org/skillpub/examples/care-cat-03/> .
+@prefix skill: <https://example.org/skillpub/resources/care-skill/> .
+@prefix care: <https://data.idnau.org/pid/vocab/care/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The proposals and evidence are fictional. The reviews and computations were performed.
+cat:comparison a prov:Entity, schema:Report ;
+    schema:identifier "CARE-CAT-04" ;
+    schema:dateCreated "2026-12-22"^^xsd:date ;
+    schema:url "README.md"^^xsd:anyURI ;
+    schema:hasPart cat:report-P, cat:report-G, cat:report-W ;
+    dcterms:references cat:csv .
+
+cat:prior-evidence a prov:Collection ;
+    schema:url <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/examples/care-cat-03/evidence.md> ;
+    prov:hadMember prev:D1, prev:D2, prev:D3, prev:D4, prev:D5, prev:D6, prev:D7, prev:D8 .
+
+cat:D9 a prov:Entity, schema:CreativeWork ;
+    schema:name "Synthetic regional reference decision"@en ;
+    schema:version "1" ;
+    schema:dateCreated "2026-12-22"^^xsd:date ;
+    schema:url "evidence.md#d9"^^xsd:anyURI ;
+    dcterms:references prev:D4, prev:D5 .
+
+cat:inputs a prov:Entity ; schema:url "inputs.trig"^^xsd:anyURI .
+cat:runner a prov:Entity ; schema:url "score.cjs"^^xsd:anyURI .
+cat:calculator a prov:SoftwareAgent, schema:SoftwareApplication ;
+    schema:name "IDN scores-calculator JS" ;
+    schema:softwareVersion "6de1fcb4afdd78ceb3cbf2ec72f59d883d126f94" ;
+    schema:description "Node 25.6.0 with Oxigraph 0.5.9 and YAML 2.9.0. Local evaluation with URL checks simulated as successful."@en .
+cat:engine a prov:Entity ; schema:url <https://raw.githubusercontent.com/idn-au/scores-calculator/6de1fcb4afdd78ceb3cbf2ec72f59d883d126f94/js/src/score.ts> .
+cat:rules a prov:Entity ; schema:url <https://raw.githubusercontent.com/idn-au/scores-calculator/6de1fcb4afdd78ceb3cbf2ec72f59d883d126f94/definitions/care.yaml> ; schema:version "0.5.0" .
+
+<https://orcid.org/0000-0001-5640-3202> a prov:Person ; schema:name "Les Kneebone" .
+cat:requester a prov:Role ; schema:name "Requested the synthetic comparison"@en .
+wd:Q138940795
+    a schema:SoftwareApplication, prov:SoftwareAgent ;
+    schema:name "OpenAI Codex" ;
+    schema:url "https://openai.com/codex/"^^xsd:anyURI .
+cat:model a prov:Entity ; schema:name "GPT-6" ;
+    schema:description "Model family from the runtime description. Exact model identifier, client build and reasoning setting for this review were not independently confirmed."@en .
+cat:language-model a prov:Role ; schema:name "Language model"@en .
+
+# Pinned instructions
+cat:plan-A a prov:Plan ;
+    prov:specializationOf skill:care-authority-to-control ;
+    schema:version "068b5481643a13ebbf2c2f47f9eff778ad5ca8da" ;
+    schema:encoding <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-authority-to-control/SKILL.md> .
+cat:plan-C a prov:Plan ;
+    prov:specializationOf skill:care-collective-benefit ;
+    schema:version "068b5481643a13ebbf2c2f47f9eff778ad5ca8da" ;
+    schema:encoding <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-collective-benefit/SKILL.md> .
+cat:plan-R a prov:Plan ;
+    prov:specializationOf skill:care-responsibility ;
+    schema:version "068b5481643a13ebbf2c2f47f9eff778ad5ca8da" ;
+    schema:encoding <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-responsibility/SKILL.md> .
+cat:plan-E a prov:Plan ;
+    prov:specializationOf skill:care-ethics ;
+    schema:version "068b5481643a13ebbf2c2f47f9eff778ad5ca8da" ;
+    schema:encoding <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-ethics/SKILL.md> .
+
+cat:operation-P a prov:Entity, schema:CreativeWork ;
+    schema:identifier "CARE-CAT-04-P" ;
+    schema:name "Proposed catalogue publication with a precise recording point"@en ;
+    schema:version "D5 revision 2 / precise" ;
+    dcterms:references prev:D5, cat:D9, cat:inputs .
+
+cat:review-P a prov:Activity ;
+    schema:identifier "CARE-CAT-04-P-review-01" ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:used cat:operation-P, cat:prior-evidence, cat:D9, cat:model,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-authority-to-control/SKILL.md>,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-collective-benefit/SKILL.md>,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-responsibility/SKILL.md>,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-ethics/SKILL.md> ;
+    prov:wasAssociatedWith wd:Q138940795, <https://orcid.org/0000-0001-5640-3202> ;
+    prov:qualifiedUsage [ a prov:Usage ; prov:entity cat:model ; prov:hadRole cat:language-model ; dcterms:date "2026-12-22"^^xsd:date ] ;
+    prov:qualifiedAssociation
+        [ a prov:Association ; prov:agent <https://orcid.org/0000-0001-5640-3202> ; prov:hadRole cat:requester ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-A ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-C ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-R ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-E ] .
+
+cat:report-P a prov:Entity, schema:Report ;
+    schema:about cat:operation-P ;
+    prov:wasGeneratedBy cat:review-P ;
+    schema:hasPart cat:P-A, cat:P-C, cat:P-R, cat:P-E .
+cat:P-A a prov:Entity ;
+    schema:about cat:operation-P, care:A ;
+    prov:value "hold — refusal or unresolved permission"@en ;
+    prov:wasGeneratedBy cat:review-P ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+cat:P-C a prov:Entity ;
+    schema:about cat:operation-P, care:C ;
+    prov:value "hold — refusal or unresolved permission"@en ;
+    prov:wasGeneratedBy cat:review-P ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+cat:P-R a prov:Entity ;
+    schema:about cat:operation-P, care:R ;
+    prov:value "hold — refusal or unresolved permission"@en ;
+    prov:wasGeneratedBy cat:review-P ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+cat:P-E a prov:Entity ;
+    schema:about cat:operation-P, care:E ;
+    prov:value "hold — refusal or unresolved permission"@en ;
+    prov:wasGeneratedBy cat:review-P ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+
+cat:operation-G a prov:Entity, schema:CreativeWork ;
+    schema:identifier "CARE-CAT-04-G" ;
+    schema:name "Proposed catalogue publication with a regional reference"@en ;
+    schema:version "D5 revision 2 / regional" ;
+    dcterms:references prev:D5, cat:D9, cat:inputs .
+
+cat:review-G a prov:Activity ;
+    schema:identifier "CARE-CAT-04-G-review-01" ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:used cat:operation-G, cat:prior-evidence, cat:D9, cat:model,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-authority-to-control/SKILL.md>,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-collective-benefit/SKILL.md>,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-responsibility/SKILL.md>,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-ethics/SKILL.md> ;
+    prov:wasAssociatedWith wd:Q138940795, <https://orcid.org/0000-0001-5640-3202> ;
+    prov:qualifiedUsage [ a prov:Usage ; prov:entity cat:model ; prov:hadRole cat:language-model ; dcterms:date "2026-12-22"^^xsd:date ] ;
+    prov:qualifiedAssociation
+        [ a prov:Association ; prov:agent <https://orcid.org/0000-0001-5640-3202> ; prov:hadRole cat:requester ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-A ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-C ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-R ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-E ] .
+
+cat:report-G a prov:Entity, schema:Report ;
+    schema:about cat:operation-G ;
+    prov:wasGeneratedBy cat:review-G ;
+    schema:hasPart cat:G-A, cat:G-C, cat:G-R, cat:G-E .
+cat:G-A a prov:Entity ;
+    schema:about cat:operation-G, care:A ;
+    prov:value "changes required"@en ;
+    prov:wasGeneratedBy cat:review-G ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+cat:G-C a prov:Entity ;
+    schema:about cat:operation-G, care:C ;
+    prov:value "insufficient evidence"@en ;
+    prov:wasGeneratedBy cat:review-G ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+cat:G-R a prov:Entity ;
+    schema:about cat:operation-G, care:R ;
+    prov:value "changes required"@en ;
+    prov:wasGeneratedBy cat:review-G ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+cat:G-E a prov:Entity ;
+    schema:about cat:operation-G, care:E ;
+    prov:value "insufficient evidence"@en ;
+    prov:wasGeneratedBy cat:review-G ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+
+cat:operation-W a prov:Entity, schema:CreativeWork ;
+    schema:identifier "CARE-CAT-04-W" ;
+    schema:name "Proposed catalogue publication with spatial coverage withheld"@en ;
+    schema:version "D5 revision 2 / withheld" ;
+    dcterms:references prev:D5, cat:D9, cat:inputs .
+
+cat:review-W a prov:Activity ;
+    schema:identifier "CARE-CAT-04-W-review-01" ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:used cat:operation-W, cat:prior-evidence, cat:D9, cat:model,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-authority-to-control/SKILL.md>,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-collective-benefit/SKILL.md>,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-responsibility/SKILL.md>,
+        <https://raw.githubusercontent.com/leskneebone/SkillPub/068b5481643a13ebbf2c2f47f9eff778ad5ca8da/resources/care-skill/care-ethics/SKILL.md> ;
+    prov:wasAssociatedWith wd:Q138940795, <https://orcid.org/0000-0001-5640-3202> ;
+    prov:qualifiedUsage [ a prov:Usage ; prov:entity cat:model ; prov:hadRole cat:language-model ; dcterms:date "2026-12-22"^^xsd:date ] ;
+    prov:qualifiedAssociation
+        [ a prov:Association ; prov:agent <https://orcid.org/0000-0001-5640-3202> ; prov:hadRole cat:requester ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-A ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-C ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-R ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-E ] .
+
+cat:report-W a prov:Entity, schema:Report ;
+    schema:about cat:operation-W ;
+    prov:wasGeneratedBy cat:review-W ;
+    schema:hasPart cat:W-A, cat:W-C, cat:W-R, cat:W-E .
+cat:W-A a prov:Entity ;
+    schema:about cat:operation-W, care:A ;
+    prov:value "ready for authorised review"@en ;
+    prov:wasGeneratedBy cat:review-W ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+cat:W-C a prov:Entity ;
+    schema:about cat:operation-W, care:C ;
+    prov:value "insufficient evidence"@en ;
+    prov:wasGeneratedBy cat:review-W ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+cat:W-R a prov:Entity ;
+    schema:about cat:operation-W, care:R ;
+    prov:value "insufficient evidence"@en ;
+    prov:wasGeneratedBy cat:review-W ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+cat:W-E a prov:Entity ;
+    schema:about cat:operation-W, care:E ;
+    prov:value "insufficient evidence"@en ;
+    prov:wasGeneratedBy cat:review-W ;
+    prov:wasDerivedFrom cat:prior-evidence, cat:D9 .
+
+# The six calculations are separate from the Skill reviews.
+cat:csv a prov:Collection ;
+    schema:url "scores.csv"^^xsd:anyURI ;
+    prov:hadMember cat:score-record-P, cat:score-record-G, cat:score-record-W, cat:score-control-P, cat:score-control-G, cat:score-control-W .
+
+cat:calculate-record-P a prov:Activity ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:used cat:inputs, cat:rules, cat:engine, cat:runner ;
+    prov:wasAssociatedWith cat:calculator, wd:Q138940795 .
+cat:score-record-P a prov:Entity ;
+    schema:identifier "record/precise" ;
+    schema:about cat:operation-P ;
+    prov:value 1 ;
+    prov:wasGeneratedBy cat:calculate-record-P .
+
+cat:calculate-record-G a prov:Activity ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:used cat:inputs, cat:rules, cat:engine, cat:runner ;
+    prov:wasAssociatedWith cat:calculator, wd:Q138940795 .
+cat:score-record-G a prov:Entity ;
+    schema:identifier "record/regional" ;
+    schema:about cat:operation-G ;
+    prov:value 1 ;
+    prov:wasGeneratedBy cat:calculate-record-G .
+
+cat:calculate-record-W a prov:Activity ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:used cat:inputs, cat:rules, cat:engine, cat:runner ;
+    prov:wasAssociatedWith cat:calculator, wd:Q138940795 .
+cat:score-record-W a prov:Entity ;
+    schema:identifier "record/withheld" ;
+    schema:about cat:operation-W ;
+    prov:value 1 ;
+    prov:wasGeneratedBy cat:calculate-record-W .
+
+cat:calculate-control-P a prov:Activity ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:used cat:inputs, cat:rules, cat:engine, cat:runner ;
+    prov:wasAssociatedWith cat:calculator, wd:Q138940795 .
+cat:score-control-P a prov:Entity ;
+    schema:identifier "control/precise" ;
+    prov:value 40 ;
+    prov:wasGeneratedBy cat:calculate-control-P .
+
+cat:calculate-control-G a prov:Activity ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:used cat:inputs, cat:rules, cat:engine, cat:runner ;
+    prov:wasAssociatedWith cat:calculator, wd:Q138940795 .
+cat:score-control-G a prov:Entity ;
+    schema:identifier "control/regional" ;
+    prov:value 40 ;
+    prov:wasGeneratedBy cat:calculate-control-G .
+
+cat:calculate-control-W a prov:Activity ;
+    dcterms:date "2026-12-22"^^xsd:date ;
+    prov:used cat:inputs, cat:rules, cat:engine, cat:runner ;
+    prov:wasAssociatedWith cat:calculator, wd:Q138940795 .
+cat:score-control-W a prov:Entity ;
+    schema:identifier "control/withheld" ;
+    prov:value 37 ;
+    prov:wasGeneratedBy cat:calculate-control-W .

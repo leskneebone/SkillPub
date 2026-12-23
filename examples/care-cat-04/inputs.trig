@@ -1,0 +1,63 @@
+# All data are fictional. Select one base and one spatial variant.
+# Never merge the two bases. ex:item is a constant test key across isolated runs.
+PREFIX ex: <https://example.org/test/>
+PREFIX s: <https://schema.org/>
+PREFIX p: <http://www.w3.org/ns/prov#>
+PREFIX role: <https://linked.data.gov.au/def/data-roles/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Five fields from CARE-CAT-03 D5. Preserve unstructured text as text.
+ex:record {
+  ex:item a s:Dataset ;
+    s:name "Community X oral-history collection" ;
+    s:description "A community-held collection of oral-history recordings. Access to the recordings is restricted; catalogue publication does not grant access." ;
+    ex:community "Community X" ;
+    s:inLanguage "Language X" ;
+    ex:contact "Institutional catalogue contact for enquiries and corrections" .
+}
+
+# P. Artificial test point. No connection to a person, community or recording.
+ex:precise {
+  ex:item s:spatialCoverage [
+    a s:Place ;
+    s:geo [ a s:GeoCoordinates ; s:latitude 0.00001 ; s:longitude 0.00002 ]
+  ] .
+}
+
+# G. One approved regional IRI with no coordinates, inferred boundaries or links.
+ex:regional {
+  ex:item s:spatialCoverage <https://example.org/regions/region-x> .
+}
+
+# W. No spatial triple or placeholder.
+ex:withheld {}
+
+# Independent calculator control. None of these statements describes Community X.
+# All other checks match to expose the R3 to E3 dependency.
+ex:control {
+  ex:item a s:Dataset ;
+    s:name "Fictional dataset" ;
+    s:description "Synthetic test for metadata observations" ;
+    s:keywords <https://data.idnau.org/pid/vocab/indigeneity/by-indigenous-people>, ex:other ;
+    s:usageInfo "Restricted" ;
+    s:license ex:terms ;
+    s:copyrightNotice "Synthetic statement" ;
+    s:distribution [s:contentUrl ex:access] ;
+    s:author ex:p1, ex:p2, ex:p3 ;
+    p:qualifiedAttribution [p:hadRole role:custodian ; s:agent ex:organisation] ,
+                           [p:hadRole role:rightsHolder ; s:agent ex:holder] ,
+                           [p:hadRole role:pointOfContact ; s:agent ex:contact] ;
+    p:wasInfluencedBy ex:policy ;
+    s:inLanguage "en" ;
+    s:dateCreated "2026-01-01"^^xsd:date ;
+    s:dateModified "2026-02-01"^^xsd:date .
+  ex:organisation s:keywords <https://data.idnau.org/pid/vocab/org-indigeneity/indigenous-persons-organisation> ;
+    p:contributed ex:policy .
+  ex:policy s:additionalType <https://data.idnau.org/pid/vocab/policy-types/indigenous-data-governance> ;
+    s:url ex:policy-page .
+  ex:contact s:name "Enquiries" .
+  ex:contact s:email "example@example.org" .
+  ex:p1 a s:Person ; s:additionalType <https://data.idnau.org/pid/vocab/persons-indigenous-status/indigenous> .
+  ex:p2 a s:Person ; s:additionalType <https://data.idnau.org/pid/vocab/persons-indigenous-status/indigenous> .
+  ex:p3 a s:Person ; s:additionalType <https://data.idnau.org/pid/vocab/persons-indigenous-status/indigenous> .
+}
