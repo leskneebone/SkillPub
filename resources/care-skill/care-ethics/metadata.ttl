@@ -13,11 +13,11 @@
     schema:name "CARE Ethics operation assessment"@en ;
     schema:description "Assess ethical risks of a specified Indigenous data operation, including community-defined harms, fairness, downstream reuse and conditions needing Indigenous review."@en ;
     schema:dateCreated "2026-12-22"^^xsd:date ;
-    schema:dateModified "2026-12-23"^^xsd:date ;
+    schema:dateModified "2026-12-24"^^xsd:date ;
     schema:creator <https://orcid.org/0000-0001-5640-3202> ;
     schema:publisher <https://orcid.org/0000-0001-5640-3202> ;
     schema:contributor wd:Q138940795 ;
-    schema:version "0.1.0-draft" ;
+    schema:version "0.2.0-draft" ;
     schema:creativeWorkStatus "Draft; Indigenous governance review pending"@en ;
     schema:inLanguage "en" ;
     schema:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -31,9 +31,11 @@
     schema:citation "https://www.gida-global.org/careprinciples"^^xsd:anyURI,
         "https://doi.org/10.5334/dsj-2020-043"^^xsd:anyURI,
         "https://doi.org/10.5281/zenodo.11135962"^^xsd:anyURI ;
-    skos:historyNote "Initial draft for assessing one specified Indigenous data operation. The workflow is an interpretation for review, not an authoritative statement of community protocols or GIDA endorsement."@en,
+    skos:historyNote "On 2026-12-24 revised the instructions for disclosure choices, automated enrichment and review of sensitive metadata in response to the CARE catalogue trials."@en,
+        "Initial draft for assessing one specified Indigenous data operation. The workflow is an interpretation for review, not an authoritative statement of community protocols or GIDA endorsement."@en,
         "Extended on 2026-12-22 following review of the HASS and Indigenous RDC governance framework, adding operation-specific metadata, capability, access and follow-up checks while retaining the four principle-level packages."@en ;
-    prov:wasInfluencedBy <https://example.org/skillpub/resources/care-skill/#framework-incorporation-01> ;
+    prov:wasInfluencedBy <https://example.org/skillpub/resources/care-skill/#disclosure-review-01>,
+        <https://example.org/skillpub/resources/care-skill/#framework-incorporation-01> ;
     prov:wasGeneratedBy <https://example.org/skillpub/resources/care-skill/#drafting-01> .
 
 <https://example.org/skillpub/resources/care-skill/care-ethics/SKILL.md>
@@ -70,3 +72,12 @@ wd:Q138940795
     prov:wasAssociatedWith wd:Q138940795 ;
     prov:used <https://doi.org/10.5281/zenodo.11135962> ;
     schema:description "Codex incorporated selected framework guidance into the four CARE Skill drafts at Les Kneebone's request. Exact runtime model, configuration and application build were not independently captured for this contribution."@en .
+
+<https://example.org/skillpub/resources/care-skill/#disclosure-review-01>
+    a prov:Activity ;
+    schema:name "Review disclosure and automated enrichment instructions"@en ;
+    dcterms:date "2026-12-24"^^xsd:date ;
+    prov:wasAssociatedWith wd:Q138940795 ;
+    prov:used <https://github.com/idn-au/idn-catalogue-profile/issues/64>,
+        <https://github.com/idn-au/scores-calculator/issues/28> ;
+    schema:description "At Les Kneebone’s request, Codex revised the four draft Skills using synthetic cases and discussion of Agent metadata. The GitHub issues supply examples for review. The runtime identified the GPT-6 family. Exact model, build and reasoning setting were unconfirmed."@en .

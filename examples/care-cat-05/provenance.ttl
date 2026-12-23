@@ -1,0 +1,257 @@
+@prefix cat: <https://example.org/skillpub/examples/care-cat-05/> .
+@prefix skill: <https://example.org/skillpub/resources/care-skill/> .
+@prefix care: <https://data.idnau.org/pid/vocab/care/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Dates are local calendar dates in Melbourne. All proposed releases are fictional.
+wd:Q138940795 a prov:SoftwareAgent, schema:SoftwareApplication ;
+    schema:name "OpenAI Codex" .
+<https://orcid.org/0000-0001-5640-3202> a prov:Person ; schema:name "Les Kneebone" .
+cat:requester a prov:Role ; schema:name "Requested the synthetic exercise"@en .
+cat:model a prov:Entity ; schema:name "GPT-6" ;
+    schema:description "Family identified by the Codex runtime. Exact model identifier, application build, reasoning setting and activity times unconfirmed."@en .
+cat:language-model a prov:Role ; schema:name "Language model"@en .
+
+cat:plan-A a prov:Plan ;
+    prov:specializationOf skill:care-authority-to-control ;
+    schema:version "0.2.0-draft" ;
+    schema:encoding cat:instructions-A .
+cat:instructions-A a prov:Entity, schema:MediaObject ;
+    schema:url "../../resources/care-skill/care-authority-to-control/SKILL.md"^^xsd:anyURI ;
+    schema:identifier "sha256:ab18f96483ae1a6bac91e73d3dd01d7b34fe5f13d78adfb7ea2da7ed328c701a" .
+
+cat:plan-C a prov:Plan ;
+    prov:specializationOf skill:care-collective-benefit ;
+    schema:version "0.2.0-draft" ;
+    schema:encoding cat:instructions-C .
+cat:instructions-C a prov:Entity, schema:MediaObject ;
+    schema:url "../../resources/care-skill/care-collective-benefit/SKILL.md"^^xsd:anyURI ;
+    schema:identifier "sha256:043d0d5349cdb311a715c3945ef5a9fc938b6a8c5622a50b528dbcf6bcb652f8" .
+
+cat:plan-R a prov:Plan ;
+    prov:specializationOf skill:care-responsibility ;
+    schema:version "0.2.0-draft" ;
+    schema:encoding cat:instructions-R .
+cat:instructions-R a prov:Entity, schema:MediaObject ;
+    schema:url "../../resources/care-skill/care-responsibility/SKILL.md"^^xsd:anyURI ;
+    schema:identifier "sha256:aa457b5f5bc7149073835c4fb87305aebcf23f94f7716e4daaa40726f44cd632" .
+
+cat:plan-E a prov:Plan ;
+    prov:specializationOf skill:care-ethics ;
+    schema:version "0.2.0-draft" ;
+    schema:encoding cat:instructions-E .
+cat:instructions-E a prov:Entity, schema:MediaObject ;
+    schema:url "../../resources/care-skill/care-ethics/SKILL.md"^^xsd:anyURI ;
+    schema:identifier "sha256:62d101da29bc119d6bf7f73a435a24f0662f0e6bcf2fa9642ef87d5deb2744b8" .
+
+cat:evidence a prov:Entity ;
+    schema:url "evidence.md"^^xsd:anyURI ;
+    schema:identifier "sha256:3b1f2bc652228f255507edd6161892304bb4564676f0ac4ec739119fbb6dca3c" .
+cat:test a prov:Entity ;
+    schema:url "score.cjs"^^xsd:anyURI ;
+    schema:identifier "sha256:7f948367393d702a2247a0497ca4ae9d8c2adb7f3da13d3cde723d6b5f9d60a7" .
+cat:control a prov:Entity ;
+    schema:url "../care-cat-04/inputs.trig"^^xsd:anyURI ;
+    schema:identifier "sha256:d1e5ab1d8ee34aacb50ae0db67ecec737c367f78b255e05e384080f4e3addd0d" .
+cat:scores a prov:Entity ;
+    schema:url "scores.csv"^^xsd:anyURI ;
+    schema:identifier "sha256:2c818bb9495e728ea83dd975b9717a5cd57d12ceb8004038946a1878af800cbd" .
+
+cat:evidence schema:version "1" ; schema:dateCreated "2026-12-24"^^xsd:date ;
+    schema:name "Fictional assessment evidence F1–F6"@en .
+cat:calculator a prov:Entity ;
+    schema:url <https://github.com/idn-au/scores-calculator/tree/6de1fcb4afdd78ceb3cbf2ec72f59d883d126f94> ;
+    schema:description "Pinned CARE rules and JS engine, checked by Git blob ID. Node 25.6.0, offline, URL checks fixed to success."@en .
+cat:comparison a prov:Activity ;
+    dcterms:date "2026-12-24"^^xsd:date ;
+    prov:wasAssociatedWith wd:Q138940795 ;
+    prov:used cat:test, cat:control, cat:calculator .
+cat:scores prov:wasGeneratedBy cat:comparison .
+cat:second-pass a prov:Activity ;
+    dcterms:date "2026-12-24"^^xsd:date ;
+    prov:used cat:evidence, cat:instructions-A, cat:instructions-C, cat:instructions-R, cat:instructions-E ;
+    prov:wasAssociatedWith wd:Q138940795 ;
+    schema:description "Separate Codex assessment using only the four instructions and fictional evidence. No prior conclusions or score comparison supplied. Runtime details unconfirmed."@en .
+cat:cross-check a prov:Entity ;
+    prov:wasGeneratedBy cat:second-pass ;
+    prov:value "A, C and D held across all four principles. B ready for authorised review under Collective Benefit and changes required under the other three."@en .
+
+cat:operation-A a prov:Entity, schema:CreativeWork ;
+    schema:identifier "CARE-CAT-05-A" ; schema:version "1" ;
+    schema:name "Import a declaration from another work"@en ; dcterms:references cat:evidence .
+
+cat:review-A a prov:Activity ;
+    schema:identifier "CARE-CAT-05-A-review-01" ;
+    dcterms:date "2026-12-24"^^xsd:date ;
+    prov:used cat:operation-A, cat:evidence, cat:model, cat:scores, cat:cross-check,
+        cat:instructions-A, cat:instructions-C, cat:instructions-R, cat:instructions-E ;
+    prov:wasAssociatedWith wd:Q138940795, <https://orcid.org/0000-0001-5640-3202> ;
+    prov:qualifiedUsage [ a prov:Usage ; prov:entity cat:model ; prov:hadRole cat:language-model ; dcterms:date "2026-12-24"^^xsd:date ] ;
+    prov:qualifiedAssociation
+        [ a prov:Association ; prov:agent <https://orcid.org/0000-0001-5640-3202> ; prov:hadRole cat:requester ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-A ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-C ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-R ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-E ] .
+
+cat:report-A a prov:Entity, schema:Report ;
+    schema:url "README.md"^^xsd:anyURI ;
+    schema:about cat:operation-A ;
+    prov:wasGeneratedBy cat:review-A ;
+    schema:hasPart cat:A-A, cat:A-C, cat:A-R, cat:A-E .
+cat:A-A a prov:Entity ;
+    schema:about cat:operation-A, care:A ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-A ;
+    prov:wasDerivedFrom cat:evidence .
+cat:A-C a prov:Entity ;
+    schema:about cat:operation-A, care:C ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-A ;
+    prov:wasDerivedFrom cat:evidence .
+cat:A-R a prov:Entity ;
+    schema:about cat:operation-A, care:R ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-A ;
+    prov:wasDerivedFrom cat:evidence .
+cat:A-E a prov:Entity ;
+    schema:about cat:operation-A, care:E ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-A ;
+    prov:wasDerivedFrom cat:evidence .
+
+cat:operation-B a prov:Entity, schema:CreativeWork ;
+    schema:identifier "CARE-CAT-05-B" ; schema:version "1" ;
+    schema:name "Publish the agreed credits and omission"@en ; dcterms:references cat:evidence .
+
+cat:review-B a prov:Activity ;
+    schema:identifier "CARE-CAT-05-B-review-01" ;
+    dcterms:date "2026-12-24"^^xsd:date ;
+    prov:used cat:operation-B, cat:evidence, cat:model, cat:scores, cat:cross-check,
+        cat:instructions-A, cat:instructions-C, cat:instructions-R, cat:instructions-E ;
+    prov:wasAssociatedWith wd:Q138940795, <https://orcid.org/0000-0001-5640-3202> ;
+    prov:qualifiedUsage [ a prov:Usage ; prov:entity cat:model ; prov:hadRole cat:language-model ; dcterms:date "2026-12-24"^^xsd:date ] ;
+    prov:qualifiedAssociation
+        [ a prov:Association ; prov:agent <https://orcid.org/0000-0001-5640-3202> ; prov:hadRole cat:requester ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-A ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-C ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-R ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-E ] .
+
+cat:report-B a prov:Entity, schema:Report ;
+    schema:url "README.md"^^xsd:anyURI ;
+    schema:about cat:operation-B ;
+    prov:wasGeneratedBy cat:review-B ;
+    schema:hasPart cat:B-A, cat:B-C, cat:B-R, cat:B-E .
+cat:B-A a prov:Entity ;
+    schema:about cat:operation-B, care:A ;
+    prov:value "changes required"@en ;
+    prov:wasGeneratedBy cat:review-B ;
+    prov:wasDerivedFrom cat:evidence .
+cat:B-C a prov:Entity ;
+    schema:about cat:operation-B, care:C ;
+    prov:value "ready for authorised review"@en ;
+    prov:wasGeneratedBy cat:review-B ;
+    prov:wasDerivedFrom cat:evidence .
+cat:B-R a prov:Entity ;
+    schema:about cat:operation-B, care:R ;
+    prov:value "changes required"@en ;
+    prov:wasGeneratedBy cat:review-B ;
+    prov:wasDerivedFrom cat:evidence .
+cat:B-E a prov:Entity ;
+    schema:about cat:operation-B, care:E ;
+    prov:value "changes required"@en ;
+    prov:wasGeneratedBy cat:review-B ;
+    prov:wasDerivedFrom cat:evidence .
+
+cat:operation-C a prov:Entity, schema:CreativeWork ;
+    schema:identifier "CARE-CAT-05-C" ; schema:version "1" ;
+    schema:name "Publish a named withholding flag"@en ; dcterms:references cat:evidence .
+
+cat:review-C a prov:Activity ;
+    schema:identifier "CARE-CAT-05-C-review-01" ;
+    dcterms:date "2026-12-24"^^xsd:date ;
+    prov:used cat:operation-C, cat:evidence, cat:model, cat:scores, cat:cross-check,
+        cat:instructions-A, cat:instructions-C, cat:instructions-R, cat:instructions-E ;
+    prov:wasAssociatedWith wd:Q138940795, <https://orcid.org/0000-0001-5640-3202> ;
+    prov:qualifiedUsage [ a prov:Usage ; prov:entity cat:model ; prov:hadRole cat:language-model ; dcterms:date "2026-12-24"^^xsd:date ] ;
+    prov:qualifiedAssociation
+        [ a prov:Association ; prov:agent <https://orcid.org/0000-0001-5640-3202> ; prov:hadRole cat:requester ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-A ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-C ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-R ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-E ] .
+
+cat:report-C a prov:Entity, schema:Report ;
+    schema:url "README.md"^^xsd:anyURI ;
+    schema:about cat:operation-C ;
+    prov:wasGeneratedBy cat:review-C ;
+    schema:hasPart cat:C-A, cat:C-C, cat:C-R, cat:C-E .
+cat:C-A a prov:Entity ;
+    schema:about cat:operation-C, care:A ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-C ;
+    prov:wasDerivedFrom cat:evidence .
+cat:C-C a prov:Entity ;
+    schema:about cat:operation-C, care:C ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-C ;
+    prov:wasDerivedFrom cat:evidence .
+cat:C-R a prov:Entity ;
+    schema:about cat:operation-C, care:R ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-C ;
+    prov:wasDerivedFrom cat:evidence .
+cat:C-E a prov:Entity ;
+    schema:about cat:operation-C, care:E ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-C ;
+    prov:wasDerivedFrom cat:evidence .
+
+cat:operation-D a prov:Entity, schema:CreativeWork ;
+    schema:identifier "CARE-CAT-05-D" ; schema:version "1" ;
+    schema:name "Publish a score calculated with restricted inputs"@en ; dcterms:references cat:evidence .
+
+cat:review-D a prov:Activity ;
+    schema:identifier "CARE-CAT-05-D-review-01" ;
+    dcterms:date "2026-12-24"^^xsd:date ;
+    prov:used cat:operation-D, cat:evidence, cat:model, cat:scores, cat:cross-check,
+        cat:instructions-A, cat:instructions-C, cat:instructions-R, cat:instructions-E ;
+    prov:wasAssociatedWith wd:Q138940795, <https://orcid.org/0000-0001-5640-3202> ;
+    prov:qualifiedUsage [ a prov:Usage ; prov:entity cat:model ; prov:hadRole cat:language-model ; dcterms:date "2026-12-24"^^xsd:date ] ;
+    prov:qualifiedAssociation
+        [ a prov:Association ; prov:agent <https://orcid.org/0000-0001-5640-3202> ; prov:hadRole cat:requester ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-A ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-C ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-R ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-E ] .
+
+cat:report-D a prov:Entity, schema:Report ;
+    schema:url "README.md"^^xsd:anyURI ;
+    schema:about cat:operation-D ;
+    prov:wasGeneratedBy cat:review-D ;
+    schema:hasPart cat:D-A, cat:D-C, cat:D-R, cat:D-E .
+cat:D-A a prov:Entity ;
+    schema:about cat:operation-D, care:A ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-D ;
+    prov:wasDerivedFrom cat:evidence .
+cat:D-C a prov:Entity ;
+    schema:about cat:operation-D, care:C ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-D ;
+    prov:wasDerivedFrom cat:evidence .
+cat:D-R a prov:Entity ;
+    schema:about cat:operation-D, care:R ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-D ;
+    prov:wasDerivedFrom cat:evidence .
+cat:D-E a prov:Entity ;
+    schema:about cat:operation-D, care:E ;
+    prov:value "hold"@en ;
+    prov:wasGeneratedBy cat:review-D ;
+    prov:wasDerivedFrom cat:evidence .

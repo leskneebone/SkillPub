@@ -21,6 +21,12 @@ The outputs are evidence-based assessments and questions for the appropriate dec
 
 Each assessment/run is an identifiable resource, distinct from the Skill, its creation activity and the later data operation. Record the exact Skill revision, evidence, agent/model/configuration when known, uncertainties and access restrictions. Publication of a Skill does not require publication of sensitive assessment evidence. The `metadata.ttl` files record drafting provenance; they are not records of an operation assessed using these Skills.
 
+## Before filling a gap
+
+A missing value may be deliberate. Use the agreed evidence route to establish what may be checked. Preserve authorised attribution independently of any permission to disclose personal characteristics. Treat enrichment, a public explanation of an omission and publication of a derived score as separate decisions. If an action is refused or its permission is unclear, hold that action. Assess any narrower proposal on its own evidence.
+
+[CARE-CAT-05](../../examples/care-cat-05/README.md) applies all four Skills to these choices. Its synthetic cases extend the [spatial disclosure trial](../../examples/care-cat-04/README.md). The [supporting resources discussion](../../README.md#reusable-supporting-resources) records ideas for reuse across packages.
+
 ## Sources and interpretation
 
 The small source set is [GIDA's CARE Principles](https://www.gida-global.org/careprinciples), their [2019 overview](https://www.gida-global.org/s/CAREPrinciples_OnePagersFINAL_Oct_17_2019.pdf), and [Carroll et al. (2020), DOI:10.5334/dsj-2020-043](https://doi.org/10.5334/dsj-2020-043). The draft maps the checks to the existing [IDN CARE vocabulary](https://data.idnau.org/pid/vocab/care). `schema:about` identifies these SKOS concepts; it does not classify them as Skill types.

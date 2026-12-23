@@ -1,0 +1,6 @@
+stage,minutes,page,api,index,bulk,old_url,origin_old,cache_old
+receipt,0,stale,stale,stale,stale,stale,stale,stale
+cutoff,45,blocked,blocked,blocked,blocked,blocked,blocked,blocked
+failed_build,60,blocked,blocked,blocked,blocked,blocked,blocked,blocked
+reissue,150,clean,clean,clean,clean,blocked,blocked,blocked
+weekly,10080,clean,clean,clean,clean,blocked,blocked,blocked

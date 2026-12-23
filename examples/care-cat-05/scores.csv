@@ -1,0 +1,3 @@
+control,total,c1,c2,c3,a1,a2,a3,r1,r2,r3,e1,e2,e3
+third-assertion-present,40,3,4,3,3,2,4,5,2,6,3,3,2
+third-assertion-absent,26,3,4,3,3,2,3,4,0,0,3,1,0

@@ -3,7 +3,7 @@ name: care-collective-benefit
 description: Assess collective benefit for a specified Indigenous data operation, recording community-defined outcomes, evidence and unresolved conditions for authorised review.
 license: CC-BY-4.0
 metadata:
-  version: "0.1.0-draft"
+  version: "0.2.0-draft"
   skill-iri: "https://example.org/skillpub/resources/care-skill/care-collective-benefit"
   semantic-metadata: "metadata.ttl"
 ---
@@ -20,11 +20,15 @@ Use only evidence you are permitted to inspect. Begin with supplied metadata, ag
 
 Record applicable community-specific instructions and who authorised them. If instructions conflict, identify the conflict and refer it to the appropriate decision-makers. Public availability, an open licence, a favourable CARE score or a custodian's request does not establish Indigenous permission. Evidence of refusal or an unresolved permission boundary requires a hold recommendation for the affected operation; an expected benefit cannot override it.
 
+**Before enriching metadata, including with AI**, use only authorised evidence to check whether an omission is deliberate and which actions are permitted. A gap or a lower score gives no authority to search, join records, infer, reconstruct or supply a value. If the reason remains unclear or permission is unresolved, pause the proposed enrichment and refer the question through the agreed process. Respect a refusal without seeking the value elsewhere. Assess any proposal to publish a withholding flag, explanation or derived score separately. Preserve independently authorised credit and omissions without demanding a sensitive explanation.
+
 ## Assess collective benefit
 
 1. **C1 — Inclusive development and innovation.** Identify whose priorities the operation serves and evidence that the relevant Indigenous Peoples have shaped them. Describe the concrete benefit, its intended recipients, access to outputs and how delivery will be checked. Distinguish a proponent's promise from an outcome accepted by the people concerned.
 2. **C2 — Governance and participation.** Examine how the operation and its outputs support Indigenous decision-making. Record who can access, interpret and challenge the outputs, and any barriers created by formats, cost, language or access arrangements. Examine whether the agreed access or return mechanism is practically usable by its intended Indigenous recipients. Distinguish an offered route from evidence that it works; record a permitted practical check or an outstanding test and its owner. More public data is not, by itself, evidence of benefit.
 3. **C3 — Equitable outcomes.** Compare who receives value and who bears work, cost and risk. Check the agreed distribution of benefits, resources and control over resulting products. Flag an operation that benefits only the institution while community benefit remains speculative.
+
+   Check whether targets for completeness, discovery, validation or scoring pressure anyone to disclose information. Identify who gains from an improved measure and who bears the risk. Ask whether keeping information out of a release serves a community-defined benefit and how that benefit can be checked safely.
 
 Include in the result: Benefit commitments with owners, resources, delivery dates and community-defined evidence of success; unresolved benefit-sharing conditions.
 

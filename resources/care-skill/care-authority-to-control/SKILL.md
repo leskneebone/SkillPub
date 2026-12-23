@@ -3,7 +3,7 @@ name: care-authority-to-control
 description: Assess Indigenous authority and operation-specific permissions before a proposed Indigenous data operation, identifying the decision-makers, scope, restrictions and unresolved authority claims.
 license: CC-BY-4.0
 metadata:
-  version: "0.1.0-draft"
+  version: "0.2.0-draft"
   skill-iri: "https://example.org/skillpub/resources/care-skill/care-authority-to-control"
   semantic-metadata: "metadata.ttl"
 ---
@@ -20,11 +20,17 @@ Use only evidence you are permitted to inspect. Begin with supplied metadata, ag
 
 Record applicable community-specific instructions and who authorised them. If instructions conflict, identify the conflict and refer it to the appropriate decision-makers. Public availability, an open licence, a favourable CARE score or a custodian's request does not establish Indigenous permission. Evidence of refusal or an unresolved permission boundary requires a hold recommendation for the affected operation; an expected benefit cannot override it.
 
+**Before enriching metadata, including with AI**, use only authorised evidence to check whether an omission is deliberate and which actions are permitted. A gap or a lower score gives no authority to search, join records, infer, reconstruct or supply a value. If the reason remains unclear or permission is unresolved, pause the proposed enrichment and refer the question through the agreed process. Respect a refusal without seeking the value elsewhere. Assess any proposal to publish a withholding flag, explanation or derived score separately. Preserve independently authorised credit and omissions without demanding a sensitive explanation.
+
 ## Assess authority to control
 
 1. **A1 — Rights and interests.** Identify the Indigenous rights holders and the governance process by which authority is established. Separate the data custodian, legal owner, individual participant and collective decision-maker. Locate evidence of consent and permissions for this particular purpose, data, recipients, tools and outputs. Identify the applicable data-sharing or partnership agreement, its parties, scope and review arrangements; distinguish an agreement covering this operation from one covering a different purpose. An existing agreement may suffice. Do not resolve competing authority claims yourself or assume one representative speaks for all affected groups.
+
+   Check permission separately for attribution, collecting or recording personal characteristics, retention, linkage, inference, disclosure and reuse such as scoring. A contributor may agree to credit and decline status disclosure. Do not carry permissions between works, audiences or purposes.
 2. **A2 — Data for governance.** Check whether the operation preserves the relevant Indigenous Peoples' ability to obtain, understand and use their data for their own governance. Record agreed access, correction and return arrangements and who can exercise them. Check whether those arrangements are usable by the intended Indigenous recipients, including the proposed formats, access route, tools and support. Record available evidence of a practical check or a test still needed; do not attempt access without permission.
 3. **A3 — Governance of data.** Trace applicable community protocols and decision rights through access, transformation, storage, disclosure and downstream use. Inspect available metadata and provenance for custodianship, community permissions, cultural protocols and community-generated descriptions. Compare these statements with the applicable permissions and the proposed operation; record absent, inconsistent or out-of-date statements without treating metadata alone as proof of authority. For metadata changes, show the existing and proposed descriptions and establish who is authorised to author, review and correct them. For an AI-assisted operation, check whether the permission actually covers transmission to the proposed provider, retention and model training. Record review, refusal, withdrawal and incident arrangements, including practical limits once outputs have been disclosed. Labels and notices are evidence to interpret, not automatic grants of permission.
+
+   For material assertions about a person or organisation, distinguish who made the assertion and when, who recorded it and when, the period it describes, the relevant work or role and the period of permission. Distinguish a correction, a changed circumstance and withdrawal of permission. Preserve uncertainty about parallel claims. Check who authorised any withholding, generalisation, obfuscation, embargo or withdrawal and the exact information and channels covered.
 
 Include in the result: An authority-and-permissions record distinguishing verified grants, explicit refusals, expired or out-of-scope grants, contested claims and unknowns; the precise permitted operation boundary.
 

@@ -3,7 +3,7 @@ name: care-ethics
 description: Assess ethical risks of a specified Indigenous data operation, including community-defined harms, fairness, downstream reuse and conditions needing Indigenous review.
 license: CC-BY-4.0
 metadata:
-  version: "0.1.0-draft"
+  version: "0.2.0-draft"
   skill-iri: "https://example.org/skillpub/resources/care-skill/care-ethics"
   semantic-metadata: "metadata.ttl"
 ---
@@ -20,11 +20,19 @@ Use only evidence you are permitted to inspect. Begin with supplied metadata, ag
 
 Record applicable community-specific instructions and who authorised them. If instructions conflict, identify the conflict and refer it to the appropriate decision-makers. Public availability, an open licence, a favourable CARE score or a custodian's request does not establish Indigenous permission. Evidence of refusal or an unresolved permission boundary requires a hold recommendation for the affected operation; an expected benefit cannot override it.
 
+**Before enriching metadata, including with AI**, use only authorised evidence to check whether an omission is deliberate and which actions are permitted. A gap or a lower score gives no authority to search, join records, infer, reconstruct or supply a value. If the reason remains unclear or permission is unresolved, pause the proposed enrichment and refer the question through the agreed process. Respect a refusal without seeking the value elsewhere. Assess any proposal to publish a withholding flag, explanation or derived score separately. Preserve independently authorised credit and omissions without demanding a sensitive explanation.
+
 ## Assess ethics
 
 1. **E1 — Harm and benefit.** Identify foreseeable individual and collective harms from the perspectives of the affected Indigenous Peoples. Examine risks from identifying people or places, combining datasets, generating inferences or presenting misleading accounts. Record safeguards, their limits and whose assessment supports them. De-identification alone is not evidence that collective harms have been addressed.
+
+   Consider whether shared identifiers, graph queries, earlier versions, automated enrichment or comparisons of scores could expose omitted information. Assess what a restriction flag, explanation or assessment log could reveal. Use permitted synthetic tests when investigating exposure.
 2. **E2 — Justice.** Examine who sets the purpose, decides what counts as evidence, can challenge an outcome and receives a remedy. Identify exclusions or imbalances in the proposed process. Check that the review and remedy arrangements allow the affected Indigenous parties to challenge representations and recommend corrective action; identify who has authority and responsibility to respond. Institutional ethics clearance is relevant evidence but does not establish Indigenous authority or resolve every ethical concern.
+
+   Check whether automated validation, ranking or scoring penalises a disclosure choice or pressures smaller groups to reveal information. Establish who can challenge the measure and obtain a remedy without disclosing the protected information.
 3. **E3 — Future use.** Trace plausible downstream reuse, derivative outputs, retention, licensing and AI-related exposure. Check whether purpose and reuse limits can travel with the outputs and be enforced. Identify what cannot realistically be recalled or unlearned; do not promise that deletion of a source reverses earlier disclosures or model training. Changed uses require reassessment.
+
+   Distinguish withholding information from a release, withdrawing access to material already released and placing a hold until a specified date or event. Check what can be verified for each treatment. Embargo expiry alone gives no permission to release. Address changes to derivative records and scores when permissions change.
 
 Include in the result: An operation-specific risk and safeguards record, including residual risks, Indigenous review needs, downstream obligations and reassessment triggers.
 

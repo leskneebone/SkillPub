@@ -1,0 +1,130 @@
+@prefix cat: <https://example.org/skillpub/examples/care-cat-05/> .
+@prefix skill: <https://example.org/skillpub/resources/care-skill/> .
+@prefix care: <https://data.idnau.org/pid/vocab/care/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix rev: <https://example.org/skillpub/examples/care-cat-05/withdrawal-review/> .
+
+# Revision of the assessment only. The operation and approved content are unchanged.
+# Synthetic rehearsal times are separate from the local assessment date in Melbourne.
+wd:Q138940795 a prov:SoftwareAgent, schema:SoftwareApplication ;
+    schema:name "OpenAI Codex" .
+<https://orcid.org/0000-0001-5640-3202> a prov:Person ; schema:name "Les Kneebone" .
+cat:requester a prov:Role ; schema:name "Requested the synthetic exercise"@en .
+rev:model a prov:Entity ; schema:name "GPT-6" ;
+    schema:description "Family identified by the Codex runtime. Exact model identifier, application build, reasoning setting and activity times unconfirmed."@en .
+cat:language-model a prov:Role ; schema:name "Language model"@en .
+
+cat:plan-A a prov:Plan ;
+    prov:specializationOf skill:care-authority-to-control ;
+    schema:version "0.2.0-draft" ;
+    schema:encoding cat:instructions-A .
+cat:instructions-A a prov:Entity, schema:MediaObject ;
+    schema:url "../../../resources/care-skill/care-authority-to-control/SKILL.md"^^xsd:anyURI ;
+    schema:identifier "sha256:ab18f96483ae1a6bac91e73d3dd01d7b34fe5f13d78adfb7ea2da7ed328c701a" .
+
+cat:plan-C a prov:Plan ;
+    prov:specializationOf skill:care-collective-benefit ;
+    schema:version "0.2.0-draft" ;
+    schema:encoding cat:instructions-C .
+cat:instructions-C a prov:Entity, schema:MediaObject ;
+    schema:url "../../../resources/care-skill/care-collective-benefit/SKILL.md"^^xsd:anyURI ;
+    schema:identifier "sha256:043d0d5349cdb311a715c3945ef5a9fc938b6a8c5622a50b528dbcf6bcb652f8" .
+
+cat:plan-R a prov:Plan ;
+    prov:specializationOf skill:care-responsibility ;
+    schema:version "0.2.0-draft" ;
+    schema:encoding cat:instructions-R .
+cat:instructions-R a prov:Entity, schema:MediaObject ;
+    schema:url "../../../resources/care-skill/care-responsibility/SKILL.md"^^xsd:anyURI ;
+    schema:identifier "sha256:aa457b5f5bc7149073835c4fb87305aebcf23f94f7716e4daaa40726f44cd632" .
+
+cat:plan-E a prov:Plan ;
+    prov:specializationOf skill:care-ethics ;
+    schema:version "0.2.0-draft" ;
+    schema:encoding cat:instructions-E .
+cat:instructions-E a prov:Entity, schema:MediaObject ;
+    schema:url "../../../resources/care-skill/care-ethics/SKILL.md"^^xsd:anyURI ;
+    schema:identifier "sha256:62d101da29bc119d6bf7f73a435a24f0662f0e6bcf2fa9642ef87d5deb2744b8" .
+
+cat:evidence a prov:Entity ;
+    schema:url "../evidence.md"^^xsd:anyURI ;
+    schema:identifier "sha256:3b1f2bc652228f255507edd6161892304bb4564676f0ac4ec739119fbb6dca3c" .
+cat:operation-B a prov:Entity, schema:CreativeWork ;
+    schema:identifier "CARE-CAT-05-B" ; schema:version "1" ;
+    schema:name "Publish the agreed credits and omission"@en ; dcterms:references cat:evidence .
+
+cat:evidence schema:version "1" .
+cat:F4 a prov:Entity ; dcterms:isPartOf cat:evidence ;
+    schema:url "../evidence.md#f4--publisher-procedure-and-rehearsal"^^xsd:anyURI .
+rev:F7 a prov:Entity, schema:CreativeWork ;
+    schema:name "Synthetic publisher withdrawal procedure and rehearsal for B"@en ;
+    schema:version "2" ; schema:dateCreated "2026-12-24"^^xsd:date ;
+    prov:wasRevisionOf cat:F4 ;
+    schema:hasPart rev:observations ;
+    schema:url "evidence.md"^^xsd:anyURI ;
+    schema:identifier "sha256:4ced381349185345c9e4173ff0b69000810cbd363d374ff795adb252d1aa1161" .
+rev:observations a prov:Entity ;
+    schema:url "drill.csv"^^xsd:anyURI ;
+    schema:identifier "sha256:964779ffa245b53c9118bfbbc46a8738d573460171f251a71ddd6fe0a4fe5ad9" .
+rev:checker a prov:Entity ;
+    schema:url "check.py"^^xsd:anyURI ;
+    schema:identifier "sha256:6baffd97f53127aebc401da72c157b7f6130aaf01a053fabc54474f381cc855e" .
+
+rev:check a prov:Activity ;
+    dcterms:date "2026-12-24"^^xsd:date ;
+    prov:wasAssociatedWith wd:Q138940795 ;
+    prov:used rev:checker, rev:observations .
+rev:result a prov:Entity ;
+    prov:wasGeneratedBy rev:check ;
+    prov:value "Synthetic observations passed. Suppression verified at 45 minutes, reissue at 150 minutes. Eight altered rehearsals rejected. No live requests."@en .
+
+rev:review a prov:Activity ;
+    schema:identifier "CARE-CAT-05-B-review-02" ;
+    dcterms:date "2026-12-24"^^xsd:date ;
+    prov:used cat:operation-B, cat:evidence, rev:model, rev:F7, rev:observations, rev:result,
+        cat:instructions-A, cat:instructions-C, cat:instructions-R, cat:instructions-E ;
+    prov:wasAssociatedWith wd:Q138940795, <https://orcid.org/0000-0001-5640-3202> ;
+    prov:qualifiedUsage [ a prov:Usage ; prov:entity rev:model ; prov:hadRole cat:language-model ; dcterms:date "2026-12-24"^^xsd:date ] ;
+    prov:qualifiedAssociation
+        [ a prov:Association ; prov:agent <https://orcid.org/0000-0001-5640-3202> ; prov:hadRole cat:requester ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-A ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-C ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-R ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-E ] .
+
+rev:report a prov:Entity, schema:Report ;
+    schema:url "README.md"^^xsd:anyURI ;
+    schema:about cat:operation-B ;
+    prov:wasRevisionOf cat:report-B ;
+    prov:wasGeneratedBy rev:review ;
+    schema:hasPart rev:A, rev:C, rev:R, rev:E .
+
+rev:A a prov:Entity ;
+    schema:about cat:operation-B, care:A ;
+    prov:value "ready for authorised review"@en ;
+    prov:wasRevisionOf cat:B-A ;
+    prov:wasGeneratedBy rev:review ;
+    prov:wasDerivedFrom cat:evidence, rev:F7, rev:result .
+rev:C a prov:Entity ;
+    schema:about cat:operation-B, care:C ;
+    prov:value "ready for authorised review"@en ;
+    prov:wasRevisionOf cat:B-C ;
+    prov:wasGeneratedBy rev:review ;
+    prov:wasDerivedFrom cat:evidence, rev:F7, rev:result .
+rev:R a prov:Entity ;
+    schema:about cat:operation-B, care:R ;
+    prov:value "ready for authorised review"@en ;
+    prov:wasRevisionOf cat:B-R ;
+    prov:wasGeneratedBy rev:review ;
+    prov:wasDerivedFrom cat:evidence, rev:F7, rev:result .
+rev:E a prov:Entity ;
+    schema:about cat:operation-B, care:E ;
+    prov:value "ready for authorised review"@en ;
+    prov:wasRevisionOf cat:B-E ;
+    prov:wasGeneratedBy rev:review ;
+    prov:wasDerivedFrom cat:evidence, rev:F7, rev:result .

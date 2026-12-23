@@ -3,7 +3,7 @@ name: care-responsibility
 description: Assess accountable delivery of a specified Indigenous data operation, examining relationships, resourcing, capability and the treatment of Indigenous languages and worldviews.
 license: CC-BY-4.0
 metadata:
-  version: "0.1.0-draft"
+  version: "0.2.0-draft"
   skill-iri: "https://example.org/skillpub/resources/care-skill/care-responsibility"
   semantic-metadata: "metadata.ttl"
 ---
@@ -20,10 +20,16 @@ Use only evidence you are permitted to inspect. Begin with supplied metadata, ag
 
 Record applicable community-specific instructions and who authorised them. If instructions conflict, identify the conflict and refer it to the appropriate decision-makers. Public availability, an open licence, a favourable CARE score or a custodian's request does not establish Indigenous permission. Evidence of refusal or an unresolved permission boundary requires a hold recommendation for the affected operation; an expected benefit cannot override it.
 
+**Before enriching metadata, including with AI**, use only authorised evidence to check whether an omission is deliberate and which actions are permitted. A gap or a lower score gives no authority to search, join records, infer, reconstruct or supply a value. If the reason remains unclear or permission is unresolved, pause the proposed enrichment and refer the question through the agreed process. Respect a refusal without seeking the value elsewhere. Assess any proposal to publish a withholding flag, explanation or derived score separately. Preserve independently authorised credit and omissions without demanding a sensitive explanation.
+
 ## Assess responsibility
 
 1. **R1 — Relationships.** Identify the accountable people and the relationships through which the operation was agreed. Check how questions, complaints, corrections and progress will be handled with the relevant Indigenous parties. A contact name or an unanswered consultation invitation does not demonstrate an established relationship.
+
+   Check agreed arrangements for individual or collective credit, anonymity and separate disclosure of personal characteristics. Never infer Indigenous status from names, affiliations, roles, participation in research or the subject of a work.
 2. **R2 — Capability and capacity.** Identify the skills, resources and infrastructure needed by the Indigenous participants to exercise their agreed roles. Check who provides and funds them. Also assess whether the institution, operator and any service provider have the cultural understanding, technical capability and resources to fulfil their agreed obligations. Identify evidence appropriate to this operation, such as relevant experience, training or tested procedures; record gaps, responsible parties and how they will be addressed. Do not place the whole burden of capability building on Indigenous participants. Flag governance work, interpretation or review that relies on unresourced community labour. Make capacity commitments specific to this operation rather than inventing a training programme.
+
+   Identify who can apply and verify the agreed treatment across websites, APIs, indexes, caches, exports and derived products. Ask for authorised evidence of tests, routes for urgent action and limits on control of third-party copies.
 3. **R3 — Languages and worldviews.** Examine proposed labels, categories, translations and interpretations with appropriately authorised knowledge holders. Preserve community-approved terminology and context. Establish how the relevant Indigenous parties can contribute, review and correct metadata and interpretations, including who implements authorised changes and maintains their provenance. Do not invent translations, erase distinctions for technical convenience or ask people to disclose restricted knowledge to satisfy this assessment.
 
 Include in the result: An accountability plan showing agreed duties, responsible parties, resources, reporting and correction routes; outstanding relationship or interpretation issues.
