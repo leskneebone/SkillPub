@@ -3,6 +3,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Temporary design identifiers. No registration, endorsement, catalogue
@@ -12,10 +13,10 @@
     schema:name "CARE Collective Benefit operation assessment"@en ;
     schema:description "Assess collective benefit for a specified Indigenous data operation, recording community-defined outcomes, evidence and unresolved conditions for authorised review."@en ;
     schema:dateCreated "2026-12-22"^^xsd:date ;
-    schema:dateModified "2026-12-22"^^xsd:date ;
+    schema:dateModified "2026-12-23"^^xsd:date ;
     schema:creator <https://orcid.org/0000-0001-5640-3202> ;
     schema:publisher <https://orcid.org/0000-0001-5640-3202> ;
-    schema:contributor <https://example.org/skillpub/resources/care-skill/#codex> ;
+    schema:contributor wd:Q138940795 ;
     schema:version "0.1.0-draft" ;
     schema:creativeWorkStatus "Draft; Indigenous governance review pending"@en ;
     schema:inLanguage "en" ;
@@ -45,9 +46,10 @@
 <https://orcid.org/0000-0001-5640-3202>
     a schema:Person ; schema:name "Les Kneebone" .
 
-<https://example.org/skillpub/resources/care-skill/#codex>
+wd:Q138940795
     a schema:SoftwareApplication, prov:SoftwareAgent ;
-    schema:name "OpenAI Codex" .
+    schema:name "OpenAI Codex" ;
+    schema:url "https://openai.com/codex/"^^xsd:anyURI .
 
 # Creation of these instructions, not an invocation assessing Indigenous data.
 # Day-level evidence only; no exact activity times or runtime details invented.
@@ -55,7 +57,7 @@
     a prov:Activity ;
     schema:name "Initial CARE operation-assessment Skills drafting"@en ;
     dcterms:date "2026-12-22"^^xsd:date ;
-    prov:wasAssociatedWith <https://example.org/skillpub/resources/care-skill/#codex> ;
+    prov:wasAssociatedWith wd:Q138940795 ;
     prov:used <https://www.gida-global.org/careprinciples>,
         <https://doi.org/10.5334/dsj-2020-043> ;
     schema:description "Codex drafted the instructions and RDF in response to Les Kneebone's request for four principle-level Skills. This record does not reuse the model or desktop details from the earlier ontology-drafting activity; exact runtime model, configuration and application build were not independently captured for this contribution."@en .
@@ -65,6 +67,6 @@
     a prov:Activity ;
     schema:name "Incorporate Indigenous data governance framework guidance"@en ;
     dcterms:date "2026-12-22"^^xsd:date ;
-    prov:wasAssociatedWith <https://example.org/skillpub/resources/care-skill/#codex> ;
+    prov:wasAssociatedWith wd:Q138940795 ;
     prov:used <https://doi.org/10.5281/zenodo.11135962> ;
     schema:description "Codex incorporated selected framework guidance into the four CARE Skill drafts at Les Kneebone's request. Exact runtime model, configuration and application build were not independently captured for this contribution."@en .

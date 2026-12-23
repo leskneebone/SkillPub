@@ -8,6 +8,7 @@
 @prefix schema: <https://schema.org/> .
 @prefix skillpub: <https://example.org/skillpub/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Temporary identifiers for local design work. No namespace registration,
@@ -26,10 +27,10 @@ skillpub:ontology
     schema:creativeWorkStatus "Draft" ;
     schema:license <https://creativecommons.org/licenses/by/4.0/> ;
     schema:dateCreated "2026-12-05"^^xsd:date ;
-    schema:dateModified "2026-12-07"^^xsd:date ;
+    schema:dateModified "2026-12-23"^^xsd:date ;
     schema:codeRepository "https://github.com/leskneebone/SkillPub"^^xsd:anyURI ;
     schema:creator <https://orcid.org/0000-0001-5640-3202> ;
-    schema:contributor <https://example.org/skillpub/ontology#codex> ;
+    schema:contributor wd:Q138940795 ;
     prov:wasGeneratedBy <https://example.org/skillpub/ontology#contribution-01> ;
     owl:versionInfo "0.1.0-draft" ;
     prov:wasDerivedFrom <https://raw.githubusercontent.com/Kurrawong/semantic-background/573c21e7acd32eda88e9a30e259eac1c915aef21/resources/skills/vocpub-definition/metadata.ttl> ;
@@ -43,10 +44,10 @@ skillpub:ontology
 # The model label and reasoning effort were confirmed by Les in conversation.
 # These are reported labels, not an independently observed serving identifier.
 
-<https://example.org/skillpub/ontology#codex>
+wd:Q138940795
     a schema:SoftwareApplication, prov:SoftwareAgent ;
     schema:name "OpenAI Codex" ;
-    schema:description "Codex assisted with drafting this ontology. The desktop client and its reported version are recorded separately from the contributing agent and language model."@en .
+    schema:url "https://openai.com/codex/"^^xsd:anyURI .
 
 # Overall drafting effort. Each identifiable contribution has its own activity,
 # so later changes of client, model or settings do not overwrite this record.
@@ -61,9 +62,10 @@ skillpub:ontology
 <https://example.org/skillpub/ontology#contribution-01>
     a prov:Activity ;
     schema:name "Initial SkillPub ontology drafting contribution"@en ;
+    schema:description "Codex assisted with drafting this ontology. The desktop client and its reported version are recorded separately from the contributing agent and language model."@en ;
     dcterms:isPartOf <https://example.org/skillpub/ontology#drafting> ;
     dcterms:date "2026-12-05"^^xsd:date ;
-    prov:wasAssociatedWith <https://example.org/skillpub/ontology#codex> ;
+    prov:wasAssociatedWith wd:Q138940795 ;
     prov:used <https://example.org/skillpub/ontology#chatgpt-desktop-26-1120-50957> ;
     prov:qualifiedUsage
         [ a prov:Usage ;

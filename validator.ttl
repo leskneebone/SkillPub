@@ -1,4 +1,4 @@
-# SkillPub RDF publication validator — 0.1.0-draft, modified 2026-12-22.
+# SkillPub RDF publication validator — 0.1.0-draft, modified 2026-12-23.
 # Temporary example.org identifiers; no registered profile IRI or adoption claim.
 # CC BY 4.0. See LICENSE and tests/README.md.
 # Rules are referenced through schema:citation, not encoded in shape names.
@@ -18,6 +18,7 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX skillpub: <https://example.org/skillpub/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX v: <https://example.org/skillpub/validator/>
+PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 v:EncodingAboutSkill
@@ -1361,6 +1362,11 @@ v:Text
     schema:name "Text"@en ;
 .
 
+wd:Q138940795
+    a schema:SoftwareApplication, prov:SoftwareAgent ;
+    schema:name "OpenAI Codex" ;
+    schema:url "https://openai.com/codex/"^^xsd:anyURI .
+
 skillpub:validator
     a owl:Ontology ;
     owl:versionIRI v:0.1.0-draft ;
@@ -1370,13 +1376,7 @@ skillpub:validator
     prov:qualifiedAttribution
         [
             a prov:Attribution ;
-            prov:agent
-                [
-                    a
-                        prov:SoftwareAgent ,
-                        schema:SoftwareApplication ;
-                    schema:name "OpenAI Codex" ;
-                ] ;
+            prov:agent wd:Q138940795 ;
         ] ;
     schema:citation "specification.html"^^xsd:anyURI ;
     schema:codeRepository "https://github.com/leskneebone/SkillPub"^^xsd:anyURI ;
@@ -1386,7 +1386,7 @@ skillpub:validator
     schema:creator <https://orcid.org/0000-0001-5640-3202> ;
     schema:dateCreated "2026-12-07"^^xsd:date ;
     schema:dateIssued "2026-12-07"^^xsd:date ;
-    schema:dateModified "2026-12-22"^^xsd:date ;
+    schema:dateModified "2026-12-23"^^xsd:date ;
     schema:description "SHACL Core and SPARQL constraints for RDF-checkable SkillPub publication requirements. Package, network, editorial and governance checks are separate."@en ;
     schema:license <https://creativecommons.org/licenses/by/4.0/> ;
     schema:name "SkillPub RDF publication validator"@en ;

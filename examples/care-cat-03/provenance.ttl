@@ -8,6 +8,7 @@
 @prefix schema: <https://schema.org/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # The proposal and evidence are fictional. The review is an actual assessment
@@ -37,7 +38,7 @@ cat:review-01
     schema:hasPart cat:result-A, cat:result-C, cat:result-R, cat:result-E ;
     schema:description "Defer publication pending review of community benefit, practical access, responsibilities and remaining risks. No publication was performed."@en ;
     prov:wasGeneratedBy cat:run-01 ;
-    prov:wasAttributedTo cat:codex .
+    prov:wasAttributedTo wd:Q138940795 .
 
 # One review using four plans. These associations apply only to this run.
 cat:run-01
@@ -46,13 +47,13 @@ cat:run-01
     schema:name "Reassess the synthetic catalogue proposal against the four CARE Skills"@en ;
     dcterms:date "2026-12-22"^^xsd:date ;
     schema:description "Local date in Australia/Melbourne. Exact start and end times and client build are unknown. The prior assessment was visible for comparison."@en ;
-    prov:wasAssociatedWith cat:codex, <https://orcid.org/0000-0001-5640-3202> ;
+    prov:wasAssociatedWith wd:Q138940795, <https://orcid.org/0000-0001-5640-3202> ;
     prov:qualifiedAssociation
         [ a prov:Association ; prov:agent <https://orcid.org/0000-0001-5640-3202> ; prov:hadRole cat:requester ],
-        [ a prov:Association ; prov:agent cat:codex ; prov:hadPlan cat:plan-A ],
-        [ a prov:Association ; prov:agent cat:codex ; prov:hadPlan cat:plan-C ],
-        [ a prov:Association ; prov:agent cat:codex ; prov:hadPlan cat:plan-R ],
-        [ a prov:Association ; prov:agent cat:codex ; prov:hadPlan cat:plan-E ] ;
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-A ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-C ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-R ],
+        [ a prov:Association ; prov:agent wd:Q138940795 ; prov:hadPlan cat:plan-E ] ;
     prov:used cat:publication-r2, cat:original, cat:evidence,
         cat:D1, cat:D2, cat:D3, cat:D4, cat:D5, cat:D6, cat:D7, cat:D8,
         cat:model, cat:effort,
@@ -68,7 +69,10 @@ cat:run-01
 
 <https://orcid.org/0000-0001-5640-3202> a prov:Person, schema:Person ; schema:name "Les Kneebone" .
 cat:requester a prov:Role ; schema:name "Requested the synthetic review"@en .
-cat:codex a prov:SoftwareAgent, schema:SoftwareApplication ; schema:name "OpenAI Codex" .
+wd:Q138940795
+    a schema:SoftwareApplication, prov:SoftwareAgent ;
+    schema:name "OpenAI Codex" ;
+    schema:url "https://openai.com/codex/"^^xsd:anyURI .
 cat:language-model a prov:Role ; schema:name "Language model"@en .
 cat:configuration a prov:Role ; schema:name "Run configuration"@en .
 
