@@ -25,6 +25,7 @@ The CARE collection gives us several candidates to explore.
 | --- | --- |
 | [Draft Data Disclosure Treatments vocabulary](https://github.com/idn-au/indigenous-data-catalogue/blob/d8ea4061c0e04c69a73265f82beaec33a00bf01f/resources/reference/vocabs/drafts/data-disclosure-treatments.ttl) | Describe how information was withheld, generalised, obfuscated, embargoed or withdrawn. |
 | [Agents Governance Profile](https://github.com/idn-au/agents-governance-profile) and proposed patterns for assertions about Agents | Distinguish a contribution, a declaration, its provenance and permission to disclose it in a particular context. |
+| Proposed community-maintained RDF collection of software agent identities | Help publishers select and reuse agent IRIs. Each entry could explain the choice, distinguish the agent from similarly named models and link to verified identifiers in Wikidata, DBpedia or developer-maintained sources. |
 | [ODRL policies](https://www.w3.org/TR/odrl-model/) | Describe permissions, prohibitions and duties for a particular party, release and audience. |
 | Disclosure risk assessment procedures | Check what a join, missing field, public explanation or score comparison could reveal. |
 | Synthetic behavioural tests such as [CARE-CAT-04](examples/care-cat-04/README.md) and [CARE-CAT-05](examples/care-cat-05/README.md) | Test changed instructions against stable evidence without exposing protected material. |
