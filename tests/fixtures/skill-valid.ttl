@@ -1,6 +1,7 @@
 @prefix ex: <https://example.org/skillpub/test/> .
 @prefix sp: <https://example.org/skillpub/> .
 @prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix role: <http://www.w3.org/ns/dx/prof/role/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -29,7 +30,7 @@ ex:skill a sp:Skill ;
     schema:step ex:first, ex:second .
 ex:editor a schema:Person ; schema:name "Example editor" .
 ex:publisher a schema:Organization ; schema:name "Example publisher" .
-ex:application a schema:SoftwareApplication ; schema:name "Example assistant" .
+ex:application a schema:SoftwareApplication, prov:SoftwareAgent ; schema:name "Example assistant" .
 ex:SKILL.md a schema:MediaObject ; schema:about ex:skill ; schema:encodingFormat "text/markdown" .
 ex:first a schema:HowToStep ; schema:name "Inspect"@en ; schema:text "Inspect existing definitions."@en ; schema:position 1 .
 ex:second a schema:HowToStep ; schema:name "Propose"@en ; schema:text "Propose evidence-backed definitions."@en ; schema:position 2 .

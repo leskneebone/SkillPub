@@ -1,4 +1,4 @@
-# SkillPub RDF publication validator — 0.1.0-draft, modified 2026-12-23.
+# SkillPub RDF publication validator — 0.1.0-draft, modified 2026-12-24.
 # Temporary example.org identifiers; no registered profile IRI or adoption claim.
 # CC BY 4.0. See LICENSE and tests/README.md.
 # Rules are referenced through schema:citation, not encoded in shape names.
@@ -134,6 +134,28 @@ v:SkillContributor
     sh:targetClass skillpub:Skill ;
     schema:citation "specification.html#2.3.01"^^xsd:anyURI ;
     schema:name "Skill contributors"@en ;
+.
+
+v:SkillContributorSoftwareAgent
+    a
+        owl:NamedIndividual ,
+        sh:PropertyShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "A software contributor acting as an agent should also be typed prov:SoftwareAgent."@en ;
+    skos:example "See the software contributor in tests/fixtures/skill-valid.ttl and the alternative typings in tests/test_validator.py."@en ;
+    skos:historyNote "Added for the SkillPub recommendation on software agent attribution."@en ;
+    sh:description "A software contributor acting as an agent should also be typed prov:SoftwareAgent."@en ;
+    sh:message "A software contributor acting as an agent should also be typed prov:SoftwareAgent."@en ;
+    sh:name "Software contributor attribution"@en ;
+    sh:or (
+        v:NotSoftwareApplication
+        v:SoftwareAgent
+    ) ;
+    sh:path schema:contributor ;
+    sh:severity sh:Warning ;
+    sh:targetClass skillpub:Skill ;
+    schema:citation "specification.html#2.3.01"^^xsd:anyURI ;
+    schema:name "Software contributor attribution"@en ;
 .
 
 v:SkillCreated
@@ -1096,6 +1118,38 @@ SELECT $this WHERE { FILTER NOT EXISTS { ?skill a <https://example.org/skillpub/
     schema:name "SkillPresence"@en ;
 .
 
+v:NotSoftwareApplication
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "This alternative applies to contributors without the schema:SoftwareApplication type."@en ;
+    skos:example "See the software contributor in tests/fixtures/skill-valid.ttl and the alternative typings in tests/test_validator.py."@en ;
+    skos:historyNote "Added for the SkillPub recommendation on software agent attribution."@en ;
+    sh:description "This alternative applies to contributors without the schema:SoftwareApplication type."@en ;
+    sh:message "This alternative applies to contributors without the schema:SoftwareApplication type."@en ;
+    sh:name "Non-application contributor"@en ;
+    sh:not v:SoftwareApplication ;
+    schema:citation "specification.html#2.3.01"^^xsd:anyURI ;
+    schema:name "Non-application contributor"@en ;
+.
+
+v:SoftwareAgent
+    a
+        owl:NamedIndividual ,
+        sh:NodeShape ;
+    rdfs:isDefinedBy skillpub:validator ;
+    schema:description "This alternative applies to contributors typed prov:SoftwareAgent."@en ;
+    skos:example "See the software contributor in tests/fixtures/skill-valid.ttl and the alternative typings in tests/test_validator.py."@en ;
+    skos:historyNote "Added for the SkillPub recommendation on software agent attribution."@en ;
+    sh:description "This alternative applies to contributors typed prov:SoftwareAgent."@en ;
+    sh:message "This alternative applies to contributors typed prov:SoftwareAgent."@en ;
+    sh:name "Software agent"@en ;
+    sh:class prov:SoftwareAgent ;
+    schema:citation "specification.html#2.3.01"^^xsd:anyURI ;
+    schema:name "Software agent"@en ;
+.
+
 v:SoftwareApplication
     a
         owl:NamedIndividual ,
@@ -1386,7 +1440,7 @@ skillpub:validator
     schema:creator <https://orcid.org/0000-0001-5640-3202> ;
     schema:dateCreated "2026-12-07"^^xsd:date ;
     schema:dateIssued "2026-12-07"^^xsd:date ;
-    schema:dateModified "2026-12-23"^^xsd:date ;
+    schema:dateModified "2026-12-24"^^xsd:date ;
     schema:description "SHACL Core and SPARQL constraints for RDF-checkable SkillPub publication requirements. Package, network, editorial and governance checks are separate."@en ;
     schema:license <https://creativecommons.org/licenses/by/4.0/> ;
     schema:name "SkillPub RDF publication validator"@en ;

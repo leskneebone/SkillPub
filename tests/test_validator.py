@@ -119,6 +119,37 @@ class ValidatorTests(unittest.TestCase):
                 if mutation == 'invalid_software_name': g.set((EX.application, S.name, Literal(10)))
                 self.assert_violation(g)
 
+    def test_software_contributor_missing_agent_type_warns_only(self):
+        g = self.fixture()
+        g.remove((EX.application, RDF.type, P.SoftwareAgent))
+        g.add((EX.skill, S.contributor, EX.editor))
+        g.add((EX.skill, S.contributor, EX.publisher))
+        _, report, results = self.check(g)
+        self.assertEqual(len(results), 1)
+        result = results[0]
+        self.assertEqual(report.value(result, SH.resultSeverity), SH.Warning)
+        self.assertEqual(report.value(result, SH.focusNode), EX.skill)
+        self.assertEqual(report.value(result, SH.resultPath), S.contributor)
+        self.assertEqual(report.value(result, SH.value), EX.application)
+        self.assertIn('prov:SoftwareAgent', str(report.value(result, SH.resultMessage)))
+
+    def test_prov_software_agent_alone_fails_contributor_requirement(self):
+        g = self.fixture()
+        g.remove((EX.application, RDF.type, S.SoftwareApplication))
+        self.assert_violation(g)
+
+    def test_software_agent_warning_is_scoped_to_skill_contributors(self):
+        g = self.fixture()
+        g.remove((EX.skill, S.contributor, EX.application))
+        g.remove((EX.application, RDF.type, P.SoftwareAgent))
+        g.add((EX.skill, P.wasGeneratedBy, EX.drafting))
+        g.add((EX.drafting, P.used, EX.application))
+        g.add((EX.otherWork, S.contributor, EX.application))
+        self.assert_clean(g)
+        for agent in [EX.editor, EX.publisher]:
+            g.add((EX.skill, S.contributor, agent))
+        self.assert_clean(g)
+
     def test_optional_field_values_are_still_constrained(self):
         for path, bad in [(S.inLanguage, Literal('en_AU')), (S.inLanguage, Literal('en ')),
                           (S.inLanguage, Literal(5)), (S.license, BNode()),

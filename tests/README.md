@@ -41,6 +41,8 @@ The tests cover both accepted Markdown formats, the single-name rule, multilingu
 
 For recommendations, version and status constraints use `sh:Warning` because their complete wording is SHOULD. Language, licence and repository omissions are warnings, while their malformed supplied values violate the explicit SHALL clauses. Optional contributors, citations, additional types and steps are constrained when supplied. No minimum hardware, operating-system or model disclosure is imposed.
 
+Under [2.3.01](../specification.html#2.3.01), a Skill contributor typed only as `schema:SoftwareApplication` triggers one `sh:Warning`. Adding `prov:SoftwareAgent` satisfies the recommendation. Using only `prov:SoftwareAgent` violates the mandatory Schema.org type requirement. Software linked only through `prov:used` is outside this check. Review the role of the software before changing its attribution.
+
 Inspect report severities rather than the CLI exit code alone. The raw SHACL report can be non-conformant when it contains only warnings; accepting that report under a publication policy is a separate decision. The tests inspect the raw report with pySHACL and do not infer compliance from an exit code or a formatted CLI summary.
 
 ## Coverage and boundaries
@@ -54,7 +56,8 @@ Inspect report severities rather than the CLI exit code alone. The raw SHACL rep
 | 2.2.03 | No graph-only claim of Agent Skills format conformance | Markdown/YAML and directory-name agreement |
 | 2.2.04 | Existing Skill IRI, Markdown encoding and backlink checks also cite this requirement | `check_package.py` checks mandatory files, Turtle and the Markdown-to-metadata link; separately compare any frontmatter Skill IRI |
 | 2.2.05 | No graph-only claim of supporting-file conformance | Local supporting-file paths |
-| 2.3.01–2.3.03 | Contributor types/names; at least one origin property; source, citation and history-note value forms | Attribution accuracy and whether evidence supports the instructions |
+| 2.3.01 | Contributor IRIs, types and names, with a warning for missing software agent typing | Attribution accuracy and whether the software acted as an agent |
+| 2.3.02–2.3.03 | At least one origin property and valid source, citation and history-note values | Whether evidence supports the instructions |
 | 2.3.04–2.3.05 | No fixed RDF pattern imposed for these recommendations | Completeness of development provenance; actual revision immutability and recoverability |
 | 2.4.01–2.4.02 | Additional-type IRI form; conditional HowToStep names/text; positive integer positions and per-Skill uniqueness | Meaning of additional classes and agreement with the instructions |
 | 2.4.03 | Conditional guidance descriptor type, artefact and guidance role | Whether a profile publisher authorised adoption |

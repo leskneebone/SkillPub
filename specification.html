@@ -233,7 +233,7 @@ th { background: #f6f1e9; }
 <dl>
 <dt>Title</dt><dd>SkillPub publication specification — initial draft</dd>
 <dt>Created</dt><dd><time datetime="2026-12-06">6 December 2026</time></dd>
-<dt>Modified</dt><dd><time datetime="2026-12-23">23 December 2026</time></dd>
+<dt>Modified</dt><dd><time datetime="2026-12-24">24 December 2026</time></dd>
 <dt>Document version</dt><dd>0.1.0-draft; not a release or compatibility guarantee</dd>
 <dt>Author</dt><dd><a href="https://orcid.org/0000-0001-5640-3202">Les Kneebone</a>, with drafting assistance from <a href="https://www.wikidata.org/wiki/Q138940795">OpenAI Codex</a></dd>
 <dt>Repository</dt><dd><a href="https://github.com/leskneebone/SkillPub">leskneebone/SkillPub</a></dd>
@@ -326,9 +326,9 @@ th { background: #f6f1e9; }
 <p class="note">Tests within a Skill package assess that particular Skill. SkillPub publication validation and assessment of an actual execution are separate concerns.</p>
 </section>
 <section id="provenance"><h3>2.3 Attribution, sources and development provenance</h3>
-<p class="req" id="2.3.01"><a class="frag" href="#2.3.01" aria-label="Link to requirement 2.3.01">§</a> <strong>2.3.01 — Contributors.</strong> A Skill <em>MAY</em> identify contributors through <code>schema:contributor</code>. Each value <em>SHALL</em> be an IRI describing a <code>schema:Person</code>, <code>schema:Organization</code> or <code>schema:SoftwareApplication</code>.</p>
-<p class="check"><strong>Assessment: RDF + review.</strong> Optional schema:contributor; validate node kind and agent class when present.</p>
-<p class="note">SkillPub permits software applications as contributors alongside people and organisations. This is an explicit SkillPub choice extending Schema.org’s documented Person/Organization expectations, rather than an existing Schema.org convention. PROV-O supports further software-agent attribution.</p>
+<p class="req" id="2.3.01"><a class="frag" href="#2.3.01" aria-label="Link to requirement 2.3.01">§</a> <strong>2.3.01 — Contributors.</strong> A Skill <em>MAY</em> identify contributors through <code>schema:contributor</code>. Each value <em>SHALL</em> be an IRI identifying a <code>schema:Person</code>, <code>schema:Organization</code> or <code>schema:SoftwareApplication</code>. A software application acting as an agent in the development of a Skill <em>SHOULD</em> additionally be typed <code>prov:SoftwareAgent</code>.</p>
+<p class="check"><strong>Assessment: RDF + review.</strong> Check each contributor’s IRI and Schema.org type. The validator issues a warning when a <code>schema:SoftwareApplication</code> listed as a contributor lacks the <code>prov:SoftwareAgent</code> type. Review the software’s role before adding that type.</p>
+<p class="note">SkillPub extends the <a href="https://schema.org/contributor">Schema.org contributor types</a> to include software applications. For example, a drafting activity can link to a text editor through <code>prov:used</code>. Using the editor does not by itself make it a contributor. If a software agent drafts instructions, the activity can link to that agent through <code>prov:wasAssociatedWith</code> and the Skill can credit it through <code>schema:contributor</code>.</p>
 <p class="note">SkillPub uses <code>&lt;http://www.wikidata.org/entity/Q138940795&gt;</code> to identify <a href="https://www.wikidata.org/wiki/Q138940795">OpenAI Codex</a> in both development and assessment records. The examples type the agent as <code>schema:SoftwareApplication</code> and <code>prov:SoftwareAgent</code>. Each activity records its own model, client and settings when known. Publishers may use other identifiers.</p>
 <p class="req" id="2.3.02"><a class="frag" href="#2.3.02" aria-label="Link to requirement 2.3.02">§</a> <strong>2.3.02 — Origins.</strong> Each Skill <em>SHALL</em> describe its origins through at least one of <code>schema:citation</code>, <code>prov:wasDerivedFrom</code> or <code>skos:historyNote</code>. A history note <em>SHALL</em> be non-empty textual content; a derivation value <em>SHALL</em> identify a resource by IRI.</p>
 <p class="check"><strong>Assessment: RDF + review.</strong> Alternative property presence; validate value kinds; editorial verification of the provenance claim.</p>
